@@ -132,6 +132,25 @@
           <p class="text-emerald-100 text-sm sm:text-base mt-1 font-medium">
             Manacapuru/AM • 31 de Janeiro de 2027 • Atleta: <strong class="text-white">Evandro Souza</strong>
           </p>
+
+          <!-- Indicador de Status da Nuvem e Botão de Segurança / PIN -->
+          <div class="mt-3 flex flex-wrap items-center gap-2.5">
+            <div id="cloud-status-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/25 border border-white/15 text-xs font-semibold text-emerald-100">
+              <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span id="cloud-status-text">Conectando à nuvem...</span>
+            </div>
+
+            <button
+              type="button"
+              id="btn-open-cloud-modal"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+              <span>Segurança / PIN</span>
+            </button>
+          </div>
         </div>
 
         <!-- Card de Contagem Regressiva -->
@@ -457,25 +476,191 @@
 
   </main>
 
-  <!-- Rodapé -->
-  <footer class="bg-white border-t border-gray-200 mt-10 py-5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-      <div>
-        <strong>14º Desafio Jungle Runners</strong> • Complexo Paraíso D'Angelo, Manacapuru/AM • 31/01/2027
+  <!-- Modal de Configuração do Firebase (Nuvem) -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-gray-200 my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-gray-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#2d6a4f]">Sincronização Multi-Dispositivo</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-gray-900">Configurar Nuvem / Firebase</h3>
+        </div>
+        <button type="button" id="btn-close-cloud-modal" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition" aria-label="Fechar janela">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
       </div>
-      <div>
-        Preparação Individual • Atleta: <strong>Evandro Souza</strong>
+
+      <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 text-xs text-[#1b4332] leading-relaxed">
+        Cole abaixo o bloco <strong>firebaseConfig</strong> gerado no Console do Firebase (ou preencha diretamente no arquivo <code>index.html</code> no GitHub). Assim, qualquer alteração no smartphone aparecerá na hora no computador.
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="cloud-config-textarea" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+            Objeto firebaseConfig (JSON ou snippet JavaScript)
+          </label>
+          <textarea
+            id="cloud-config-textarea"
+            rows="6"
+            placeholder='{
+  apiKey: "AIzaSy...",
+  authDomain: "seu-projeto.firebaseapp.com",
+  projectId: "seu-projeto",
+  storageBucket: "seu-projeto.firebasestorage.app",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+}'
+            class="w-full rounded-xl border border-gray-300 bg-gray-50 p-3 font-mono text-xs text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cloud-pin-input" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+              PIN de Edição (Opcional)
+            </label>
+            <input
+              type="password"
+              id="cloud-pin-input"
+              maxlength="12"
+              placeholder="Ex: 2027 (protege gravações)"
+              class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+            />
+            <p class="text-[11px] text-gray-500 mt-1">Se definido, será solicitado para gravar na nuvem.</p>
+          </div>
+
+          <div class="flex flex-col justify-center bg-gray-50 rounded-xl p-3 border border-gray-200">
+  <!-- Modal de Segurança / PIN e Sincronização Firebase -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-gray-200 my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-gray-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#2d6a4f]">Firebase Firestore • Projeto jungle-runners-2027</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-gray-900">Segurança & Sincronização na Nuvem</h3>
+        </div>
+        <button type="button" id="btn-close-cloud-modal" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition" aria-label="Fechar janela">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 text-xs text-[#1b4332] leading-relaxed">
+        As credenciais do Firebase já estão integradas ao código. Qualquer alteração feita no smartphone ou no computador sincroniza automaticamente via <strong>Firestore</strong> (com cache offline automático).
+      </div>
+
+      <div class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cloud-pin-input" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+              PIN de Edição (Opcional)
+            </label>
+            <input
+              type="password"
+              id="cloud-pin-input"
+              maxlength="12"
+              placeholder="Ex: 2027 (protege gravações)"
+              class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+            />
+            <p class="text-[11px] text-gray-500 mt-1">Evita alterações acidentais no link público.</p>
+          </div>
+
+          <div class="flex flex-col justify-center bg-gray-50 rounded-xl p-3 border border-gray-200">
+            <div class="text-[11px] font-bold uppercase text-gray-500">Documento Firestore</div>
+            <div class="text-xs font-mono font-bold text-gray-800 mt-0.5 break-all">planilhas/evandro_jungle_runners_2027</div>
+            <div id="cloud-modal-info" class="text-[11px] text-gray-500 mt-1">Status: Conectado</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-gray-100">
+        <button
+          type="button"
+          id="btn-force-push-cloud"
+          class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#1b4332] bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 transition"
+          title="Envia os dados atuais deste dispositivo para a nuvem"
+        >
+          Forçar Envio para Nuvem
+        </button>
+
+        <button
+          type="button"
+          id="btn-save-cloud-config"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#1b4332] hover:bg-[#2d6a4f] transition shadow-sm"
+        >
+          Salvar PIN
+        </button>
       </div>
     </div>
+  </div>
+
+  <!-- Modal de Solicitação de PIN ao Editar -->
+  <div id="pin-prompt-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-100 text-[#1b4332] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-gray-900">Desbloquear Edição</h3>
+          <p class="text-xs text-gray-500">Digite o PIN para salvar alterações na nuvem.</p>
+        </div>
+      </div>
+
+      <input
+        type="password"
+        id="pin-verify-input"
+        maxlength="12"
+        placeholder="Digite seu PIN"
+        class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-center text-base font-bold tracking-widest text-gray-900 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+      />
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-pin-cancel" class="px-4 py-2 rounded-xl text-xs font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 transition">
+          Cancelar
+        </button>
+        <button type="button" id="btn-pin-confirm" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1b4332] hover:bg-[#2d6a4f] transition">
+          Confirmar PIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-gray-500">
+    14º Desafio Jungle Runners (Manacapuru/AM • 31/01/2027) — Painel sincronizado com Firebase Firestore
   </footer>
 
-  <!-- Script da Aplicação -->
-  <script>
+  <!-- Script da Aplicação (Módulo ES com Firebase SDK 11.0.2) -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+    // =========================================================================
+    // 0. CONFIGURAÇÃO OFICIAL DO FIREBASE (PROJETO: jungle-runners-2027)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyD0Wjnu5Gg_JrZmbKDxoqGKC2R1likBKAE",
+      authDomain: "jungle-runners-2027.firebaseapp.com",
+      projectId: "jungle-runners-2027",
+      storageBucket: "jungle-runners-2027.firebasestorage.app",
+      messagingSenderId: "863620817770",
+      appId: "1:863620817770:web:cfe2ae6f1be7e04c827b13"
+    };
+
+    const FIRESTORE_COLLECTION = 'planilhas';
+    const FIRESTORE_DOC_ID = 'evandro_jungle_runners_2027';
+
     // =========================================================================
     // 1. DADOS PADRÃO DAS 25 SESSÕES (8 SEMANAS) E DO CHECKLIST
     // =========================================================================
     const STORAGE_KEY_WORKOUTS = 'jungle_runners_2027_workouts_v1';
     const STORAGE_KEY_CHECKLIST = 'jungle_runners_2027_checklist_v1';
+    const STORAGE_KEY_EDIT_PIN = 'jungle_runners_2027_edit_pin_v1';
+    const STORAGE_KEY_PIN_UNLOCKED = 'jungle_runners_2027_pin_unlocked_v1';
 
     const WEEK_METADATA = {
       1: { title: 'Semana 1 (08/12 a 13/12/2026)', focus: 'Retomada Leve e Adaptação' },
@@ -822,12 +1007,12 @@
       {
         id: 24,
         week: 8,
-        originalDate: '2027-01-29',
-        date: '2027-01-29',
+        originalDate: '2027-01-30',
+        date: '2027-01-30',
         type: 'Descanso Total + Retirada de Kits',
         plannedDist: 0.0,
         zone: 'Repouso',
-        structure: 'Sexta (29/01) e Sábado (30/01): Zero corrida, hidratação 4 L/dia + eletrólitos, retirada dos kits (Evandro e Ândrea) com documento com foto.',
+        structure: 'Zero corrida (sexta 29 e sábado 30), hidratação 4 L/dia + eletrólitos, retirada dos kits (Evandro e Ândrea) com documento com foto.',
         completed: false,
         actualDist: '',
         avgHr: '',
@@ -840,7 +1025,7 @@
         date: '2027-01-31',
         type: 'PROVA: 14º Desafio Jungle Runners 8 km',
         plannedDist: 8.0,
-        zone: 'Z2 -> Z4 (Teto 162 bpm)',
+        zone: 'Z2 -> Z3 -> Z4 (Teto 162 bpm)',
         structure: 'Largada ~06h10/06h15 (Manacapuru/AM): Km 1-2 em Z2/Z3 baixa (135-144 bpm); Km 3-6 em Z3 média/alta (144-150 bpm); Km 7-8 em Z3 alta/Z4 até 160 bpm (teto 162 bpm).',
         completed: false,
         actualDist: '',
@@ -895,11 +1080,202 @@
     ];
 
     // =========================================================================
-    // 2. ESTADO DA APLICAÇÃO E PERSISTÊNCIA EM LOCALSTORAGE
+    // 2. ESTADO DA APLICAÇÃO, PERSISTÊNCIA LOCAL E SINCRONIZAÇÃO FIREBASE
     // =========================================================================
     let workouts = loadWorkouts();
     let checklist = loadChecklist();
-    let expandedCards = new Set(); // Guarda IDs dos cards com detalhes abertos
+    let expandedCards = new Set();
+
+    let firestoreDb = null;
+    let firestoreUnsubscribe = null;
+    let isCloudConnected = false;
+    let cloudEditPin = localStorage.getItem(STORAGE_KEY_EDIT_PIN) || '';
+    let isApplyingRemoteSnapshot = false;
+
+    function setCloudStatus(state, customText) {
+      const dot = document.getElementById('cloud-status-dot');
+      const text = document.getElementById('cloud-status-text');
+      const modalInfo = document.getElementById('cloud-modal-info');
+      if (!dot || !text) return;
+
+      dot.className = 'w-2.5 h-2.5 rounded-full transition-colors';
+
+      if (state === 'synced') {
+        dot.classList.add('bg-emerald-400', 'animate-pulse');
+        text.textContent = customText || 'Nuvem Sincronizada';
+        if (modalInfo) modalInfo.textContent = 'Status: Conectado e sincronizado em tempo real';
+      } else if (state === 'syncing') {
+        dot.classList.add('bg-sky-400', 'animate-ping');
+        text.textContent = customText || 'Sincronizando...';
+        if (modalInfo) modalInfo.textContent = 'Status: Gravando alterações na nuvem...';
+      } else if (state === 'error') {
+        dot.classList.add('bg-red-400');
+        text.textContent = customText || 'Modo Offline (Cache Local)';
+        if (modalInfo) modalInfo.textContent = `Status: ${customText || 'Sem conexão com Firestore (usando cache local)'}`;
+      } else {
+        dot.classList.add('bg-amber-400');
+        text.textContent = customText || 'Modo Offline (Cache Local)';
+        if (modalInfo) modalInfo.textContent = 'Status: Operando no armazenamento local';
+      }
+    }
+
+    function verifyWritePermission(onAuthorized) {
+      if (!isCloudConnected || !cloudEditPin) {
+        onAuthorized();
+        return;
+      }
+
+      const unlockedPin = sessionStorage.getItem(STORAGE_KEY_PIN_UNLOCKED) || localStorage.getItem(STORAGE_KEY_PIN_UNLOCKED);
+      if (unlockedPin === cloudEditPin) {
+        onAuthorized();
+        return;
+      }
+
+      const pinModal = document.getElementById('pin-prompt-modal');
+      const pinInput = document.getElementById('pin-verify-input');
+      const cancelBtn = document.getElementById('btn-pin-cancel');
+      const confirmBtn = document.getElementById('btn-pin-confirm');
+
+      pinInput.value = '';
+      pinModal.classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 50);
+
+      const close = () => pinModal.classList.add('hidden');
+
+      cancelBtn.onclick = () => {
+        close();
+        renderWorkouts();
+        renderChecklist();
+        showToast('Alteração cancelada (Modo somente leitura).');
+      };
+
+      const validate = () => {
+        if (pinInput.value.trim() === cloudEditPin) {
+          localStorage.setItem(STORAGE_KEY_PIN_UNLOCKED, cloudEditPin);
+          close();
+          onAuthorized();
+        } else {
+          showToast('PIN incorreto! Tente novamente.');
+          pinInput.focus();
+        }
+      };
+
+      confirmBtn.onclick = validate;
+      pinInput.onkeydown = (ev) => {
+        if (ev.key === 'Enter') validate();
+      };
+    }
+
+    async function pushStateToCloud(showSuccessToast = false) {
+      if (!isCloudConnected || !firestoreDb || isApplyingRemoteSnapshot) return;
+
+      try {
+        setCloudStatus('syncing');
+        const docRef = doc(firestoreDb, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+        await setDoc(
+          docRef,
+          {
+            athlete: 'Evandro Souza',
+            event: 'Desafio Jungle Runners 2027 - Trail Run 8 km',
+            updatedAt: new Date().toISOString(),
+            editPin: cloudEditPin || '',
+            workouts,
+            checklist
+          },
+          { merge: true }
+        );
+        setCloudStatus('synced');
+        if (showSuccessToast) {
+          showToast('Sincronizado com a nuvem!');
+        }
+      } catch (err) {
+        console.error('Erro ao gravar no Firestore:', err);
+        setCloudStatus('error', 'Modo Offline (Cache Local)');
+        showToast('Salvo no cache local. Será sincronizado ao reconectar.');
+      }
+    }
+
+    async function initFirebaseSync() {
+      const forcePushBtn = document.getElementById('btn-force-push-cloud');
+
+      try {
+        setCloudStatus('syncing', 'Conectando à nuvem...');
+
+        if (firestoreUnsubscribe) {
+          firestoreUnsubscribe();
+          firestoreUnsubscribe = null;
+        }
+        const existingApps = getApps();
+        for (const appInstance of existingApps) {
+          await deleteApp(appInstance);
+        }
+
+        const app = initializeApp(firebaseConfig);
+        firestoreDb = getFirestore(app);
+        const docRef = doc(firestoreDb, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+
+        const initialSnap = await getDoc(docRef);
+        if (!initialSnap.exists()) {
+          await setDoc(docRef, {
+            athlete: 'Evandro Souza',
+            event: 'Desafio Jungle Runners 2027 - Trail Run 8 km',
+            updatedAt: new Date().toISOString(),
+            editPin: cloudEditPin || '',
+            workouts,
+            checklist
+          });
+        }
+
+        firestoreUnsubscribe = onSnapshot(
+          docRef,
+          (snapshot) => {
+            isCloudConnected = true;
+            if (forcePushBtn) forcePushBtn.classList.remove('hidden');
+            setCloudStatus('synced');
+
+            if (!snapshot.exists()) return;
+            const data = snapshot.data();
+
+            isApplyingRemoteSnapshot = true;
+            try {
+              if (typeof data.editPin === 'string') {
+                cloudEditPin = data.editPin;
+                if (cloudEditPin) {
+                  localStorage.setItem(STORAGE_KEY_EDIT_PIN, cloudEditPin);
+                } else {
+                  localStorage.removeItem(STORAGE_KEY_EDIT_PIN);
+                }
+              }
+
+              if (Array.isArray(data.workouts) && data.workouts.length === DEFAULT_WORKOUTS.length) {
+                workouts = data.workouts;
+                localStorage.setItem(STORAGE_KEY_WORKOUTS, JSON.stringify(workouts));
+              }
+
+              if (Array.isArray(data.checklist)) {
+                checklist = data.checklist;
+                localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checklist));
+              }
+
+              updateKPIs();
+              renderWorkouts();
+              renderChecklist();
+            } finally {
+              isApplyingRemoteSnapshot = false;
+            }
+          },
+          (error) => {
+            console.error('Erro no listener onSnapshot do Firestore:', error);
+            isCloudConnected = false;
+            setCloudStatus('error', 'Modo Offline (Cache Local)');
+          }
+        );
+      } catch (err) {
+        console.error('Falha ao inicializar Firebase:', err);
+        isCloudConnected = false;
+        setCloudStatus('error', 'Modo Offline (Cache Local)');
+      }
+    }
 
     function loadWorkouts() {
       try {
@@ -918,7 +1294,11 @@
     function saveWorkouts(showNotification = true) {
       try {
         localStorage.setItem(STORAGE_KEY_WORKOUTS, JSON.stringify(workouts));
-        if (showNotification) showToast('Progresso salvo automaticamente!');
+        if (isCloudConnected) {
+          pushStateToCloud(showNotification);
+        } else if (showNotification) {
+          showToast('Progresso salvo localmente!');
+        }
       } catch (e) {
         console.error('Erro ao salvar treinos:', e);
       }
@@ -938,458 +1318,354 @@
     function saveChecklist() {
       try {
         localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checklist));
-        showToast('Checklist atualizado!');
+        if (isCloudConnected) {
+          pushStateToCloud(true);
+        } else {
+          showToast('Checklist atualizado!');
+        }
       } catch (e) {
         console.error('Erro ao salvar checklist:', e);
       }
     }
 
     // =========================================================================
-    // 3. UTILITÁRIOS DE DATA, FORMATAÇÃO E NOTIFICAÇÕES
+    // 3. UTILITÁRIOS DE DATA, CONTAGEM REGRESSIVA, TOAST E MODAL
     // =========================================================================
-    function formatNumberBR(num) {
-      return Number(num).toLocaleString('pt-BR', {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
-      });
-    }
-
-    function parseLocalDate(isoDateStr) {
-      if (!isoDateStr || !isoDateStr.includes('-')) return new Date();
+    function getWeekdayNamePT(isoDateStr) {
+      if (!isoDateStr) return '';
       const [y, m, d] = isoDateStr.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
-
-    function getDayOfWeekName(isoDateStr) {
-      const days = [
-        'Domingo',
-        'Segunda-feira',
-        'Terça-feira',
-        'Quarta-feira',
-        'Quinta-feira',
-        'Sexta-feira',
-        'Sábado'
-      ];
-      const dateObj = parseLocalDate(isoDateStr);
-      return days[dateObj.getDay()];
+      const dt = new Date(y, m - 1, d);
+      const days = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+      return days[dt.getDay()] || '';
     }
 
     function formatDateBR(isoDateStr) {
-      if (!isoDateStr || !isoDateStr.includes('-')) return isoDateStr;
+      if (!isoDateStr) return '';
       const [y, m, d] = isoDateStr.split('-');
       return `${d}/${m}/${y}`;
     }
 
-    function updateCountdown() {
-      const raceDate = new Date(2027, 0, 31, 6, 10, 0); // 31 Jan 2027 06:10
-      const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const raceMidnight = new Date(2027, 0, 31);
-      const diffMs = raceMidnight - todayMidnight;
-      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
-
-      const el = document.getElementById('countdown-display');
-      if (!el) return;
-
-      if (diffDays > 1) {
-        el.textContent = `Faltam ${diffDays} dias`;
-      } else if (diffDays === 1) {
-        el.textContent = 'É amanhã!';
-      } else if (diffDays === 0) {
-        el.textContent = 'Dia da Prova! 🏁';
-      } else {
-        el.textContent = 'Desafio Concluído 🏆';
-      }
+    function formatKm(num) {
+      return Number(num || 0).toFixed(1).replace('.', ',') + ' km';
     }
 
-    let toastTimeout = null;
+    function updateCountdown() {
+      const el = document.getElementById('countdown-display');
+      if (!el) return;
+      const raceDate = new Date(2027, 0, 31, 6, 10, 0);
+      const now = new Date();
+      const diffMs = raceDate - now;
+      if (diffMs <= 0) {
+        el.textContent = 'Dia da Prova!';
+        return;
+      }
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      el.textContent = days === 1 ? 'Falta 1 dia!' : `Faltam ${days} dias`;
+    }
+
+    let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       const msgEl = document.getElementById('toast-message');
       if (!toast || !msgEl) return;
-
       msgEl.textContent = msg;
       toast.classList.remove('hidden');
-      // Forçar reflow para animar
-      void toast.offsetWidth;
-      toast.classList.remove('translate-y-2', 'opacity-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.classList.add('hidden'), 300);
-      }, 2400);
+      }, 2600);
     }
 
     function openConfirmModal(title, body, onConfirm) {
       const modal = document.getElementById('confirm-modal');
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').textContent = body;
+      modal.classList.remove('hidden');
 
       const cancelBtn = document.getElementById('modal-cancel');
       const confirmBtn = document.getElementById('modal-confirm');
 
       const close = () => modal.classList.add('hidden');
-
       cancelBtn.onclick = close;
       confirmBtn.onclick = () => {
         close();
         onConfirm();
       };
-
-      modal.classList.remove('hidden');
     }
 
     // =========================================================================
-    // 4. ATUALIZAÇÃO DE KPIS EM TEMPO REAL
+    // 4. ATUALIZAÇÃO DE INDICADORES (KPIs)
     // =========================================================================
     function updateKPIs() {
-      const totalPlanned = workouts.reduce((sum, w) => sum + Number(w.plannedDist || 0), 0);
-      const completedList = workouts.filter((w) => w.completed);
-      const completedCount = completedList.length;
-      const totalSessions = workouts.length;
-
-      const completedKm = completedList.reduce((sum, w) => {
-        const val = w.actualDist !== '' && !isNaN(Number(w.actualDist))
-          ? Number(w.actualDist)
-          : Number(w.plannedDist || 0);
-        return sum + val;
+      const totalPlanned = workouts.reduce((acc, w) => acc + Number(w.plannedDist || 0), 0);
+      const completedSessions = workouts.filter((w) => w.completed);
+      const totalCompletedKm = completedSessions.reduce((acc, w) => {
+        const val = w.actualDist !== '' && !isNaN(Number(w.actualDist)) ? Number(w.actualDist) : Number(w.plannedDist || 0);
+        return acc + val;
       }, 0);
 
-      const adherence = totalSessions > 0 ? Math.round((completedCount / totalSessions) * 100) : 0;
+      const adherence = workouts.length > 0 ? Math.round((completedSessions.length / workouts.length) * 100) : 0;
 
-      document.getElementById('kpi-planned').textContent = `${formatNumberBR(totalPlanned)} km`;
-      document.getElementById('kpi-completed-km').textContent = `${formatNumberBR(completedKm)} km`;
+      document.getElementById('kpi-planned').textContent = formatKm(totalPlanned);
+      document.getElementById('kpi-completed-km').textContent = formatKm(totalCompletedKm);
       document.getElementById('kpi-adherence').textContent = `${adherence}%`;
       document.getElementById('kpi-adherence-bar').style.width = `${adherence}%`;
-      document.getElementById('kpi-sessions').textContent = `${completedCount} de ${totalSessions}`;
+      document.getElementById('kpi-sessions').textContent = `${completedSessions.length} de ${workouts.length}`;
     }
 
     // =========================================================================
-    // 5. RENDERIZAÇÃO DO CRONOGRAMA DE TREINOS
+    // 5. RENDERIZAÇÃO DO CRONOGRAMA DE 8 SEMANAS
     // =========================================================================
-    function getZoneBadgeClasses(zoneStr) {
-      if (zoneStr.includes('Z4') || zoneStr.includes('Teto')) {
-        return 'bg-amber-50 text-amber-800 border-amber-300';
-      }
-      if (zoneStr.includes('Z3')) {
-        return 'bg-emerald-50 text-[#1b4332] border-emerald-300';
-      }
-      if (zoneStr.includes('Repouso')) {
-        return 'bg-sky-50 text-sky-800 border-sky-200';
-      }
-      return 'bg-gray-100 text-gray-700 border-gray-200';
-    }
-
     function renderWorkouts() {
       const container = document.getElementById('weeks-container');
       const weekFilter = document.getElementById('filter-week').value;
       const statusFilter = document.getElementById('filter-status').value;
 
-      container.innerHTML = '';
+      const weeksToShow = weekFilter === 'all' ? [1, 2, 3, 4, 5, 6, 7, 8] : [Number(weekFilter)];
+      let html = '';
 
-      const weeksToRender = weekFilter === 'all'
-        ? [1, 2, 3, 4, 5, 6, 7, 8]
-        : [Number(weekFilter)];
-
-      let totalRenderedCards = 0;
-
-      weeksToRender.forEach((weekNum) => {
-        // Filtra treinos da semana e ordena cronologicamente pela data atual
-        let weekWorkouts = workouts
-          .filter((w) => w.week === weekNum)
-          .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
-
-        if (statusFilter === 'completed') {
-          weekWorkouts = weekWorkouts.filter((w) => w.completed);
-        } else if (statusFilter === 'pending') {
-          weekWorkouts = weekWorkouts.filter((w) => !w.completed);
-        }
-
-        if (weekWorkouts.length === 0) return;
-
-        totalRenderedCards += weekWorkouts.length;
-
+      weeksToShow.forEach((weekNum) => {
         const meta = WEEK_METADATA[weekNum];
-        const allWeekItems = workouts.filter((w) => w.week === weekNum);
-        const weekCompletedCount = allWeekItems.filter((w) => w.completed).length;
-        const weekPlannedKm = allWeekItems.reduce((s, w) => s + Number(w.plannedDist || 0), 0);
+        const weekSessionsAll = workouts.filter((w) => w.week === weekNum);
+        const weekPlannedKm = weekSessionsAll.reduce((acc, w) => acc + Number(w.plannedDist || 0), 0);
+        const weekDoneCount = weekSessionsAll.filter((w) => w.completed).length;
 
-        const weekSection = document.createElement('div');
-        weekSection.className = 'space-y-3';
+        const filteredSessions = weekSessionsAll
+          .filter((w) => {
+            if (statusFilter === 'completed') return w.completed;
+            if (statusFilter === 'pending') return !w.completed;
+            return true;
+          })
+          .sort((a, b) => a.date.localeCompare(b.date));
 
-        weekSection.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#1b4332] flex items-center gap-2">
-                <span>${meta.title}</span>
-              </h2>
-              <p class="text-xs font-medium text-gray-500">Foco: <strong class="text-gray-700">${meta.focus}</strong></p>
+        if (filteredSessions.length === 0) return;
+
+        html += `
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-gray-900">${meta.title}</h2>
+                <p class="text-xs text-gray-500">Foco: <strong class="text-gray-700">${meta.focus}</strong></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-white border border-gray-200 text-xs font-bold text-gray-700 shadow-xs">
+                  Volume: ${formatKm(weekPlannedKm)}
+                </span>
+                <span class="px-3 py-1 rounded-xl ${weekDoneCount === weekSessionsAll.length ? 'bg-emerald-600 text-white' : 'bg-white border border-gray-200 text-gray-700'} text-xs font-bold shadow-xs">
+                  ${weekDoneCount}/${weekSessionsAll.length} concluídos
+                </span>
+              </div>
             </div>
-            <div class="flex items-center gap-2 self-start sm:self-auto">
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-700">
-                Volume: ${formatNumberBR(weekPlannedKm)} km
-              </span>
-              <span class="px-2.5 py-1 rounded-lg ${weekCompletedCount === allWeekItems.length ? 'bg-emerald-100 text-[#1b4332] border-emerald-300' : 'bg-white text-gray-700 border-gray-200'} border text-xs font-bold">
-                ${weekCompletedCount}/${allWeekItems.length} concluídos
-              </span>
+
+            <div class="space-y-3">
+              ${filteredSessions.map((w) => renderWorkoutCard(w)).join('')}
             </div>
           </div>
-          <div class="space-y-3" id="week-cards-${weekNum}"></div>
         `;
+      });
 
-        container.appendChild(weekSection);
-        const cardsHolder = weekSection.querySelector(`#week-cards-${weekNum}`);
+      if (!html) {
+        html = `
+          <div class="bg-white rounded-2xl p-8 border border-gray-200 text-center text-sm text-gray-500">
+            Nenhum treino encontrado para os filtros selecionados.
+          </div>
+        `;
+      }
 
-        weekWorkouts.forEach((workout) => {
-          const isRescheduled = workout.date !== workout.originalDate;
-          const dayName = getDayOfWeekName(workout.date);
-          const isRaceDay = workout.id === 25;
-          const isExpanded = expandedCards.has(workout.id) || workout.completed || workout.notes.trim() !== '' || workout.avgHr !== '';
+      container.innerHTML = html;
+      attachWorkoutCardListeners();
+    }
 
-          const card = document.createElement('article');
-          card.className = `rounded-2xl transition-all duration-200 shadow-sm border-2 ${
-            workout.completed
-              ? 'bg-emerald-50/40 border-[#40916c]'
-              : isRaceDay
-                ? 'bg-amber-50/30 border-amber-400'
-                : 'bg-white border-gray-200/90 hover:border-gray-300'
-          }`;
+    function renderWorkoutCard(w) {
+      const weekday = getWeekdayNamePT(w.date);
+      const isRescheduled = w.date !== w.originalDate;
+      const isExpanded = expandedCards.has(w.id) || w.actualDist !== '' || w.avgHr !== '' || w.notes !== '';
+      const isRace = w.id === 25;
 
-          const displayActualDist = workout.actualDist !== '' ? workout.actualDist : workout.plannedDist;
+      return `
+        <article class="bg-white rounded-2xl border ${w.completed ? 'border-emerald-300 bg-emerald-50/20' : isRace ? 'border-amber-300' : 'border-gray-200'} p-4 sm:p-5 shadow-sm transition">
+          <div class="flex items-start gap-3.5">
+            <input
+              type="checkbox"
+              data-id="${w.id}"
+              aria-label="Marcar treino ${w.type} como concluído"
+              class="workout-check custom-check mt-1"
+              ${w.completed ? 'checked' : ''}
+            />
 
-          card.innerHTML = `
-            <div class="p-4 sm:p-5">
-              <!-- Linha Superior: Checkbox + Data Remarcável + Badges -->
-              <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
-                <div class="flex items-start gap-3.5">
-                  <div class="pt-0.5">
-                    <input
-                      type="checkbox"
-                      id="chk-workout-${workout.id}"
-                      data-id="${workout.id}"
-                      class="workout-checkbox custom-check"
-                      ${workout.completed ? 'checked' : ''}
-                      aria-label="Marcar treino ${workout.type} como concluído"
-                    />
+            <div class="flex-1 min-w-0 space-y-3">
+              <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg ${isRace ? 'bg-amber-600 text-white' : 'bg-[#1b4332] text-white'} text-[11px] font-bold uppercase tracking-wide">
+                      #${w.id} • ${weekday}
+                    </span>
+
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${w.completed ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600'}">
+                      ${w.completed ? 'Concluído' : 'Pendente'}
+                    </span>
+
+                    ${
+                      isRescheduled
+                        ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold">
+                             Remarcado (orig. ${formatDateBR(w.originalDate)})
+                           </span>`
+                        : ''
+                    }
                   </div>
 
-                  <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
-                        isRaceDay ? 'bg-amber-500 text-white' : 'bg-[#1b4332] text-white'
-                      }">
-                        #${workout.id} • ${dayName}
-                      </span>
-
-                      ${
-                        workout.completed
-                          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#1b4332] border border-emerald-300">
-                              ✓ Concluído
-                             </span>`
-                          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">
-                              Pendente
-                             </span>`
-                      }
-
-                      ${
-                        isRescheduled
-                          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300" title="Data original: ${formatDateBR(workout.originalDate)}">
-                              📅 Remarcado (orig. ${formatDateBR(workout.originalDate).slice(0, 5)})
-                             </span>`
-                          : ''
-                      }
-                    </div>
-
-                    <h3 class="text-base sm:text-lg font-extrabold ${workout.completed ? 'text-[#1b4332]' : 'text-gray-900'}">
-                      ${workout.type}
-                    </h3>
-                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold mt-1.5 ${w.completed ? 'line-through text-gray-400' : 'text-gray-900'}">
+                    ${w.type}
+                  </h3>
                 </div>
 
-                <!-- Seletor de Data (Remarcar) + Métricas Planejadas -->
-                <div class="flex flex-wrap items-center gap-2 sm:gap-3 pl-10 md:pl-0">
-                  <div class="flex items-center gap-1.5 bg-gray-50 border border-gray-300 rounded-xl px-2.5 py-1.5 focus-within:border-[#2d6a4f] focus-within:ring-2 focus-within:ring-[#2d6a4f]/20">
-                    <label for="date-input-${workout.id}" class="text-[11px] font-bold uppercase text-gray-500 cursor-pointer">
-                      Data:
-                    </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-xl px-2.5 py-1.5">
+                    <label for="date-${w.id}" class="text-[11px] font-bold uppercase text-gray-500">Data:</label>
                     <input
                       type="date"
-                      id="date-input-${workout.id}"
-                      data-id="${workout.id}"
-                      value="${workout.date}"
-                      class="workout-date-input bg-transparent text-xs sm:text-sm font-bold text-gray-800 outline-none cursor-pointer"
+                      id="date-${w.id}"
+                      data-id="${w.id}"
+                      value="${w.date}"
+                      class="workout-date bg-transparent text-xs sm:text-sm font-bold text-gray-800 outline-none cursor-pointer"
                     />
+                    ${
+                      isRescheduled
+                        ? `<button type="button" data-id="${w.id}" class="btn-restore-date ml-1 text-[11px] font-bold text-amber-700 hover:underline" title="Voltar para ${formatDateBR(w.originalDate)}">
+                             ↺
+                           </button>`
+                        : ''
+                    }
                   </div>
 
-                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[#1b4332] text-xs sm:text-sm font-extrabold">
-                    ${formatNumberBR(workout.plannedDist)} km
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-[#1b4332]">
+                    ${formatKm(w.plannedDist)}
                   </span>
 
-                  <span class="px-3 py-1.5 rounded-xl border text-xs font-bold ${getZoneBadgeClasses(workout.zone)}">
-                    ❤️ ${workout.zone}
+                  <span class="px-3 py-1.5 rounded-xl bg-gray-100 text-xs font-semibold text-gray-700">
+                    ❤️ ${w.zone}
                   </span>
                 </div>
               </div>
 
-              <!-- Estrutura Detalhada do Treino -->
-              <div class="mt-3.5 pl-0 sm:pl-10">
-                <div class="bg-gray-50/90 rounded-xl p-3.5 border border-gray-200/70 text-xs sm:text-sm text-gray-700 leading-relaxed">
-                  <span class="font-bold text-gray-900">Estrutura:</span> ${workout.structure}
-                </div>
+              <div class="bg-gray-50/90 rounded-xl p-3 border border-gray-100 text-xs sm:text-sm text-gray-700 leading-relaxed">
+                <strong class="text-gray-900">Estrutura:</strong> ${w.structure}
+              </div>
 
-                <!-- Botão para expandir/recolher registro de execução -->
-                <div class="mt-3 flex items-center justify-between">
-                  <button
-                    type="button"
-                    data-id="${workout.id}"
-                    class="toggle-details-btn text-xs font-bold text-[#2d6a4f] hover:text-[#1b4332] inline-flex items-center gap-1 py-1"
-                  >
-                    <span>${isExpanded ? '▾ Ocultar registro pós-treino' : '▸ Registrar km realizado, FC média e sensações'}</span>
-                  </button>
+              <div>
+                <button
+                  type="button"
+                  data-id="${w.id}"
+                  class="btn-toggle-details text-xs font-bold text-[#2d6a4f] hover:text-[#1b4332] inline-flex items-center gap-1"
+                >
+                  <span>${isExpanded ? '▾ Ocultar registro pós-treino' : '▸ Registrar km realizado, FC média e sensações'}</span>
+                </button>
 
-                  ${
-                    isRescheduled
-                      ? `<button type="button" data-id="${workout.id}" class="restore-date-btn text-xs font-semibold text-amber-700 hover:underline">
-                          Voltar para data original (${formatDateBR(workout.originalDate).slice(0, 5)})
-                         </button>`
-                      : ''
-                  }
-                </div>
-
-                <!-- Campos de Registro Pós-Treino -->
-                <div class="${isExpanded ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-12 gap-3 mt-2.5 pt-3 border-t border-gray-100">
+                <div id="details-${w.id}" class="${isExpanded ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-12 gap-3 mt-3 pt-3 border-t border-gray-100">
                   <div class="sm:col-span-3">
-                    <label for="actual-dist-${workout.id}" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                      Dist. Realizada (km)
-                    </label>
+                    <label for="actual-dist-${w.id}" class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Dist. Real (km)</label>
                     <input
                       type="number"
                       step="0.1"
                       min="0"
-                      id="actual-dist-${workout.id}"
-                      data-id="${workout.id}"
-                      value="${workout.actualDist}"
-                      placeholder="${workout.plannedDist}"
-                      class="workout-actual-dist w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+                      id="actual-dist-${w.id}"
+                      data-id="${w.id}"
+                      data-field="actualDist"
+                      value="${w.actualDist}"
+                      placeholder="${w.plannedDist.toFixed(1)}"
+                      class="workout-meta-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] outline-none"
                     />
                   </div>
 
                   <div class="sm:col-span-3">
-                    <label for="avg-hr-${workout.id}" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                      FC Média (bpm)
-                    </label>
+                    <label for="avg-hr-${w.id}" class="block text-[11px] font-bold uppercase text-gray-500 mb-1">FC Média (bpm)</label>
                     <input
                       type="number"
-                      min="50"
+                      min="40"
                       max="220"
-                      id="avg-hr-${workout.id}"
-                      data-id="${workout.id}"
-                      value="${workout.avgHr}"
+                      id="avg-hr-${w.id}"
+                      data-id="${w.id}"
+                      data-field="avgHr"
+                      value="${w.avgHr}"
                       placeholder="Ex: 136"
-                      class="workout-avg-hr w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+                      class="workout-meta-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] outline-none"
                     />
                   </div>
 
                   <div class="sm:col-span-6">
-                    <label for="notes-${workout.id}" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                      Notas / Sensações do Treino
-                    </label>
+                    <label for="notes-${w.id}" class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Observações & Sensações</label>
                     <input
                       type="text"
-                      id="notes-${workout.id}"
-                      data-id="${workout.id}"
-                      value="${workout.notes.replace(/"/g, '&quot;')}"
-                      placeholder="Ex: Tornozelo firme, calor úmido, cinta XOSS ok..."
-                      class="workout-notes w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+                      id="notes-${w.id}"
+                      data-id="${w.id}"
+                      data-field="notes"
+                      value="${String(w.notes || '').replace(/"/g, '&quot;')}"
+                      placeholder="Terreno, tênis usado, tornozelo, clima..."
+                      class="workout-meta-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs sm:text-sm text-gray-800 focus:border-[#2d6a4f] outline-none"
                     />
                   </div>
                 </div>
               </div>
             </div>
-          `;
-
-          cardsHolder.appendChild(card);
-        });
-      });
-
-      if (totalRenderedCards === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-gray-200">
-            <p class="text-gray-600 font-semibold">Nenhum treino encontrado para os filtros selecionados.</p>
-            <button type="button" id="clear-filters-btn" class="mt-3 px-4 py-2 rounded-xl bg-[#2d6a4f] text-white text-xs font-bold hover:bg-[#1b4332] transition">
-              Limpar Filtros
-            </button>
           </div>
-        `;
-        const clearBtn = document.getElementById('clear-filters-btn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', () => {
-            document.getElementById('filter-week').value = 'all';
-            document.getElementById('filter-status').value = 'all';
-            renderWorkouts();
-          });
-        }
-      }
-
-      bindWorkoutEvents();
+        </article>
+      `;
     }
 
-    function bindWorkoutEvents() {
-      // 1. Checkbox de conclusão
-      document.querySelectorAll('.workout-checkbox').forEach((chk) => {
+    function attachWorkoutCardListeners() {
+      document.querySelectorAll('.workout-check').forEach((chk) => {
         chk.addEventListener('change', (e) => {
           const id = Number(e.target.dataset.id);
-          const workout = workouts.find((w) => w.id === id);
-          if (!workout) return;
+          const isChecked = e.target.checked;
 
-          workout.completed = e.target.checked;
-          if (workout.completed && workout.actualDist === '') {
-            workout.actualDist = workout.plannedDist;
-          }
-          if (workout.completed) {
-            expandedCards.add(id);
-          }
-
-          saveWorkouts(true);
-          updateKPIs();
-          renderWorkouts();
+          verifyWritePermission(() => {
+            const target = workouts.find((w) => w.id === id);
+            if (!target) return;
+            target.completed = isChecked;
+            if (isChecked && target.actualDist === '' && target.plannedDist > 0) {
+              target.actualDist = String(target.plannedDist);
+            }
+            saveWorkouts(true);
+            updateKPIs();
+            renderWorkouts();
+          });
         });
       });
 
-      // 2. Alteração de Data (Remarcar treino)
-      document.querySelectorAll('.workout-date-input').forEach((input) => {
+      document.querySelectorAll('.workout-date').forEach((input) => {
         input.addEventListener('change', (e) => {
           const id = Number(e.target.dataset.id);
           const newDate = e.target.value;
           if (!newDate) return;
 
-          const workout = workouts.find((w) => w.id === id);
-          if (!workout) return;
-
-          workout.date = newDate;
-          saveWorkouts(false);
-          showToast(`Treino remarcado para ${getDayOfWeekName(newDate)} (${formatDateBR(newDate)})!`);
-          renderWorkouts();
+          verifyWritePermission(() => {
+            const target = workouts.find((w) => w.id === id);
+            if (!target) return;
+            target.date = newDate;
+            saveWorkouts(true);
+            renderWorkouts();
+          });
         });
       });
 
-      // 3. Restaurar data original
-      document.querySelectorAll('.restore-date-btn').forEach((btn) => {
+      document.querySelectorAll('.btn-restore-date').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           const id = Number(e.target.dataset.id);
-          const workout = workouts.find((w) => w.id === id);
-          if (!workout) return;
-
-          workout.date = workout.originalDate;
-          saveWorkouts(false);
-          showToast(`Data original restaurada (${formatDateBR(workout.originalDate)})!`);
-          renderWorkouts();
+          verifyWritePermission(() => {
+            const target = workouts.find((w) => w.id === id);
+            if (!target) return;
+            target.date = target.originalDate;
+            saveWorkouts(true);
+            renderWorkouts();
+          });
         });
       });
 
-      // 4. Expandir / Ocultar detalhes
-      document.querySelectorAll('.toggle-details-btn').forEach((btn) => {
+      document.querySelectorAll('.btn-toggle-details').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           const id = Number(e.currentTarget.dataset.id);
           if (expandedCards.has(id)) {
@@ -1401,40 +1677,19 @@
         });
       });
 
-      // 5. Distância Realizada
-      document.querySelectorAll('.workout-actual-dist').forEach((input) => {
+      document.querySelectorAll('.workout-meta-input').forEach((input) => {
         input.addEventListener('change', (e) => {
           const id = Number(e.target.dataset.id);
-          const workout = workouts.find((w) => w.id === id);
-          if (!workout) return;
+          const field = e.target.dataset.field;
+          const val = e.target.value;
 
-          workout.actualDist = e.target.value === '' ? '' : Number(e.target.value);
-          saveWorkouts(true);
-          updateKPIs();
-        });
-      });
-
-      // 6. FC Média
-      document.querySelectorAll('.workout-avg-hr').forEach((input) => {
-        input.addEventListener('change', (e) => {
-          const id = Number(e.target.dataset.id);
-          const workout = workouts.find((w) => w.id === id);
-          if (!workout) return;
-
-          workout.avgHr = e.target.value === '' ? '' : Number(e.target.value);
-          saveWorkouts(true);
-        });
-      });
-
-      // 7. Notas / Sensações
-      document.querySelectorAll('.workout-notes').forEach((input) => {
-        input.addEventListener('change', (e) => {
-          const id = Number(e.target.dataset.id);
-          const workout = workouts.find((w) => w.id === id);
-          if (!workout) return;
-
-          workout.notes = e.target.value;
-          saveWorkouts(true);
+          verifyWritePermission(() => {
+            const target = workouts.find((w) => w.id === id);
+            if (!target) return;
+            target[field] = val;
+            saveWorkouts(true);
+            updateKPIs();
+          });
         });
       });
     }
@@ -1479,18 +1734,64 @@
       document.querySelectorAll('.logistic-checkbox').forEach((chk) => {
         chk.addEventListener('change', (e) => {
           const id = e.target.dataset.chkId;
-          const found = checklist.find((c) => c.id === id);
-          if (!found) return;
-          found.checked = e.target.checked;
-          saveChecklist();
-          renderChecklist();
+          const isChecked = e.target.checked;
+
+          verifyWritePermission(() => {
+            const found = checklist.find((c) => c.id === id);
+            if (!found) return;
+            found.checked = isChecked;
+            saveChecklist();
+            renderChecklist();
+          });
         });
       });
     }
 
     // =========================================================================
-    // 7. NAVEGAÇÃO POR ABAS, BACKUP JSON E RESET
+    // 7. MODAL DE SEGURANÇA / PIN, ABAS, BACKUP JSON E RESET
     // =========================================================================
+    function setupCloudModal() {
+      const modal = document.getElementById('cloud-modal');
+      const openBtn = document.getElementById('btn-open-cloud-modal');
+      const closeBtn = document.getElementById('btn-close-cloud-modal');
+      const pinInput = document.getElementById('cloud-pin-input');
+      const saveBtn = document.getElementById('btn-save-cloud-config');
+      const forcePushBtn = document.getElementById('btn-force-push-cloud');
+
+      openBtn.addEventListener('click', () => {
+        pinInput.value = cloudEditPin || '';
+        modal.classList.remove('hidden');
+      });
+
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+      saveBtn.addEventListener('click', async () => {
+        verifyWritePermission(async () => {
+          const newPin = pinInput.value.trim();
+          cloudEditPin = newPin;
+          if (newPin) {
+            localStorage.setItem(STORAGE_KEY_EDIT_PIN, newPin);
+            localStorage.setItem(STORAGE_KEY_PIN_UNLOCKED, newPin);
+          } else {
+            localStorage.removeItem(STORAGE_KEY_EDIT_PIN);
+            localStorage.removeItem(STORAGE_KEY_PIN_UNLOCKED);
+          }
+
+          modal.classList.add('hidden');
+          if (isCloudConnected) {
+            await pushStateToCloud(false);
+          }
+          showToast(newPin ? 'PIN de segurança salvo na nuvem!' : 'Proteção por PIN removida.');
+        });
+      });
+
+      forcePushBtn.addEventListener('click', () => {
+        verifyWritePermission(async () => {
+          await pushStateToCloud(true);
+        });
+      });
+    }
+
     function setupTabs() {
       const tabButtons = document.querySelectorAll('.tab-btn');
       const sections = {
@@ -1557,16 +1858,18 @@
               showToast('Arquivo JSON inválido.');
               return;
             }
-            workouts = data.workouts;
-            if (Array.isArray(data.checklist)) {
-              checklist = data.checklist;
-              saveChecklist();
-            }
-            saveWorkouts(false);
-            updateKPIs();
-            renderWorkouts();
-            renderChecklist();
-            showToast('Backup restaurado com sucesso!');
+            verifyWritePermission(() => {
+              workouts = data.workouts;
+              if (Array.isArray(data.checklist)) {
+                checklist = data.checklist;
+                saveChecklist();
+              }
+              saveWorkouts(false);
+              updateKPIs();
+              renderWorkouts();
+              renderChecklist();
+              showToast('Backup restaurado com sucesso!');
+            });
           } catch (err) {
             console.error(err);
             showToast('Erro ao ler o arquivo JSON.');
@@ -1583,15 +1886,17 @@
           'Resetar Plano Original',
           'Isso irá desmarcar todos os treinos concluídos, apagar anotações/FC média e restaurar todas as datas originais do plano de 8 semanas. Deseja continuar?',
           () => {
-            workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
-            checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-            expandedCards.clear();
-            saveWorkouts(false);
-            saveChecklist();
-            updateKPIs();
-            renderWorkouts();
-            renderChecklist();
-            showToast('Plano original restaurado!');
+            verifyWritePermission(() => {
+              workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+              checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+              expandedCards.clear();
+              saveWorkouts(false);
+              saveChecklist();
+              updateKPIs();
+              renderWorkouts();
+              renderChecklist();
+              showToast('Plano original restaurado!');
+            });
           }
         );
       });
@@ -1602,6 +1907,7 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       updateCountdown();
+      setupCloudModal();
       setupTabs();
       setupBackupAndReset();
 
@@ -1611,6 +1917,9 @@
       updateKPIs();
       renderWorkouts();
       renderChecklist();
+
+      // Inicia sincronização automática com Firebase caso já esteja configurado
+      initFirebaseSync();
     });
   </script>
 </body>
