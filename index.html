@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafio Jungle Runners 2027 — Trail Run 8 km | Evandro Souza</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              950: '#0d261c',
+              900: '#1b4332',
+              800: '#2d6a4f',
+              700: '#40916c',
+              600: '#52b788',
+              100: '#d8f3dc',
+              50: '#f4f7f5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f4f7f5;
+      color: #1f2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Estilização personalizada para checkbox tátil */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border: 2.5px solid #2d6a4f;
+      border-radius: 8px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .custom-check:hover {
+      border-color: #1b4332;
+      background-color: #f0fdf4;
+    }
+    .custom-check:checked {
+      background-color: #2d6a4f;
+      border-color: #2d6a4f;
+    }
+    .custom-check:checked::after {
+      content: '';
+      width: 7px;
+      height: 13px;
+      border: solid white;
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+    /* Suavização da barra de rolagem horizontal das abas no mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Toast / Notificação Flutuante -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-[#1b4332] text-white px-4 py-3 rounded-xl shadow-lg border border-[#40916c] flex items-center gap-3 text-sm font-medium">
+      <svg class="w-5 h-5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">Alteração salva!</span>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação Customizado (substitui window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+        <h3 id="modal-title" class="text-lg font-bold text-gray-900">Confirmar ação</h3>
+      </div>
+      <p id="modal-body" class="text-sm text-gray-600 mb-6 leading-relaxed">
+        Tem certeza que deseja continuar?
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition">
+          Cancelar
+        </button>
+        <button id="modal-confirm" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition shadow-sm">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="bg-gradient-to-br from-[#1b4332] via-[#2d6a4f] to-[#1b4332] text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>🌿 14ª Edição • Trail Run Amazônia</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Desafio Jungle Runners 2027 — Trail Run 8 km
+          </h1>
+          <p class="text-emerald-100 text-sm sm:text-base mt-1 font-medium">
+            Manacapuru/AM • 31 de Janeiro de 2027 • Atleta: <strong class="text-white">Evandro Souza</strong>
+          </p>
+        </div>
+
+        <!-- Card de Contagem Regressiva -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-3.5 flex items-center gap-4 self-start lg:self-auto">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Contagem Regressiva</div>
+            <div id="countdown-display" class="text-xl sm:text-2xl font-extrabold text-white">
+              Calculando...
+            </div>
+            <div class="text-[11px] text-emerald-200">Complexo Paraíso D'Angelo • Largada ~06h10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Painel de KPIs em Tempo Real -->
+    <section aria-label="Indicadores de Desempenho" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <!-- KPI 1 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200/90 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Volume Planejado</span>
+          <span class="w-8 h-8 rounded-lg bg-emerald-50 text-[#2d6a4f] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-planned" class="text-2xl sm:text-3xl font-extrabold text-gray-900">140,3 km</div>
+        <div class="text-xs text-gray-500 mt-1">Ciclo de 8 semanas</div>
+      </div>
+
+      <!-- KPI 2 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200/90 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Volume Realizado</span>
+          <span class="w-8 h-8 rounded-lg bg-emerald-100 text-[#1b4332] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-completed-km" class="text-2xl sm:text-3xl font-extrabold text-[#2d6a4f]">0,0 km</div>
+        <div class="text-xs text-gray-500 mt-1">Soma dos treinos concluídos</div>
+      </div>
+
+      <!-- KPI 3 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200/90 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Aderência</span>
+          <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-adherence" class="text-2xl sm:text-3xl font-extrabold text-gray-900">0%</span>
+        </div>
+        <div class="w-full bg-gray-100 rounded-full h-2 mt-2 overflow-hidden">
+          <div id="kpi-adherence-bar" class="bg-[#40916c] h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- KPI 4 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200/90 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Sessões Concluídas</span>
+          <span class="w-8 h-8 rounded-lg bg-emerald-50 text-[#2d6a4f] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </span>
+        </div>
+        <div id="kpi-sessions" class="text-2xl sm:text-3xl font-extrabold text-gray-900">0 de 25</div>
+        <div class="text-xs text-gray-500 mt-1">Sessões do plano</div>
+      </div>
+    </section>
+
+    <!-- Barra de Navegação por Abas -->
+    <nav class="bg-white rounded-2xl p-1.5 border border-gray-200 shadow-sm flex overflow-x-auto no-scrollbar gap-1.5" aria-label="Abas de Navegação">
+      <button type="button" data-tab="schedule" class="tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-[#1b4332] text-white shadow-sm">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+        </svg>
+        <span>Cronograma de Treinos</span>
+      </button>
+
+      <button type="button" data-tab="strategy" class="tab-btn flex-1 min-w-[180px] py-3 px-4 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+        </svg>
+        <span>Zonas Cardíacas & Estratégia</span>
+      </button>
+
+      <button type="button" data-tab="checklist" class="tab-btn flex-1 min-w-[165px] py-3 px-4 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        <span>Checklist & Logística</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- ABA 1: CRONOGRAMA DE TREINOS                              -->
+    <!-- ========================================================= -->
+    <section id="tab-schedule" class="space-y-5">
+      <!-- Barra de Filtros e Ferramentas de Backup -->
+      <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row gap-3 flex-1">
+          <!-- Filtro por Semana -->
+          <div class="flex-1 sm:max-w-[230px]">
+            <label for="filter-week" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Filtrar Semana</label>
+            <select id="filter-week" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm font-medium text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none">
+              <option value="all">Todas as 8 Semanas</option>
+              <option value="1">Semana 1 (08/12 – 13/12)</option>
+              <option value="2">Semana 2 (14/12 – 20/12)</option>
+              <option value="3">Semana 3 (21/12 – 27/12)</option>
+              <option value="4">Semana 4 (28/12 – 03/01)</option>
+              <option value="5">Semana 5 (04/01 – 10/01)</option>
+              <option value="6">Semana 6 (11/01 – 17/01)</option>
+              <option value="7">Semana 7 (18/01 – 24/01)</option>
+              <option value="8">Semana 8 (25/01 – 31/01)</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Status -->
+          <div class="flex-1 sm:max-w-[200px]">
+            <label for="filter-status" class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Status</label>
+            <select id="filter-status" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm font-medium text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none">
+              <option value="all">Todos os treinos</option>
+              <option value="pending">Pendentes</option>
+              <option value="completed">Concluídos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Botões de Backup e Reset -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-4 border-t lg:border-t-0 border-gray-100">
+          <button type="button" id="btn-export" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-50 text-[#1b4332] hover:bg-emerald-100 border border-emerald-200 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Exportar Backup JSON
+          </button>
+
+          <label for="input-import" class="cursor-pointer px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+            </svg>
+            Importar JSON
+            <input type="file" id="input-import" accept=".json" class="hidden" />
+          </label>
+
+          <button type="button" id="btn-reset" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            Resetar Plano Original
+          </button>
+        </div>
+      </div>
+
+      <!-- Dica de Uso Rápido -->
+      <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl px-4 py-3 flex items-start sm:items-center gap-3 text-xs sm:text-sm text-[#1b4332]">
+        <span class="text-lg leading-none mt-0.5 sm:mt-0">💡</span>
+        <p>
+          <strong>Flexibilidade total:</strong> Não conseguiu treinar na terça ou quinta? Basta alterar o campo <strong>Data</strong> diretamente no card do treino (ex.: de 08/12 para 09/12) que o dia da semana e a ordem cronológica se ajustam automaticamente. Tudo fica salvo no seu navegador.
+        </p>
+      </div>
+
+      <!-- Container onde as Semanas e Cards serão renderizados -->
+      <div id="weeks-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 2: ZONAS CARDÍACAS & ESTRATÉGIA                       -->
+    <!-- ========================================================= -->
+    <section id="tab-strategy" class="hidden space-y-6">
+      <!-- Tabela de Zonas Cardíacas -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900">Zonas Cardíacas Calibradas</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Referência para Bettdow FB055 + Cinta Peitoral XOSS</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold">
+            <span>⚠️ Teto Máximo de Segurança: 162 bpm (Alerta Vibratório Ativo)</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-50 text-xs font-bold uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                <th class="py-3.5 px-4 sm:px-6">Zona</th>
+                <th class="py-3.5 px-4 sm:px-6">Faixa (bpm)</th>
+                <th class="py-3.5 px-4 sm:px-6">Subdivisões</th>
+                <th class="py-3.5 px-4 sm:px-6">Aplicação no Treino e na Prova</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              <tr class="hover:bg-gray-50/70">
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-sky-700">Z1 — Recuperação</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">118 – 129 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">—</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Aquecimento inicial, desaquecimento e trotes regenerativos.</td>
+              </tr>
+              <tr class="hover:bg-gray-50/70">
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-[#2d6a4f]">Z2 — Base Aeróbica</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">129 – 139 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Z2 baixa: 129 – 135 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Rodagens contínuas, longões e controle inicial nos primeiros 2 km da prova.</td>
+              </tr>
+              <tr class="hover:bg-gray-50/70">
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-amber-600">Z3 — Ritmo / Tempo</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">139 – 150 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Z3 baixa: 139 – 144 bpm<br>Z3 alta: 145 – 150 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Sustentação firme no meio da prova (Km 3 ao 6) e treinos progressivos.</td>
+              </tr>
+              <tr class="hover:bg-gray-50/70">
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-orange-600">Z4 — Limiar / Subidas</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">150 – 162 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Fechamento até 160 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Tiros em subida, intervalados e aceleração final nos Km 7 e 8.</td>
+              </tr>
+              <tr class="bg-red-50/60">
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-red-700">Z5 — Teto de Segurança</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-red-700">&gt; 162 bpm</td>
+                <td class="py-3.5 px-4 sm:px-6 text-red-600 font-semibold">Evitar ultrapassar</td>
+                <td class="py-3.5 px-4 sm:px-6 text-red-700">Reduzir imediatamente a passada caso o relógio vibre no limite de 162 bpm.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Plano Tático por Quilômetro -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2d6a4f]">Plano Tático de Prova • 31/01/2027</span>
+          <h2 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">Estratégia por Quilômetro — Complexo Paraíso D'Angelo (8 km)</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">
+            Percurso em terreno de várzea com <strong>133 m de ganho de elevação</strong>, trilhas fechadas, raízes, charcos, atoleiros e travessia de lago (variação possível de ±500 m conforme chuvas).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Bloco 1 -->
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#2d6a4f] text-white text-xs font-bold">Km 1 – 2</span>
+                <span class="text-xs font-bold text-[#1b4332]">Z2 / Z3 baixa</span>
+              </div>
+              <h3 class="text-base font-bold text-gray-900 mb-1">Largada e Funis</h3>
+              <div class="text-sm font-extrabold text-[#2d6a4f] mb-2">135 – 144 bpm</div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Evite congestionamento nos primeiros <em>single tracks</em> e segure a adrenalina da largada. Não gaste energia tentando ultrapassar no mato fechado logo no início.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bloco 2 -->
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">Km 3 – 6</span>
+                <span class="text-xs font-bold text-amber-800">Z3 média / alta</span>
+              </div>
+              <h3 class="text-base font-bold text-gray-900 mb-1">Trilhas, Raízes e Charcos</h3>
+              <div class="text-sm font-extrabold text-amber-700 mb-2">144 – 150 bpm</div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Trecho de manutenção. Use passadas curtas e rápidas, mantenha o centro de gravidade baixo e os braços levemente abertos para estabilidade nas raízes e lama.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bloco 3 -->
+          <div class="rounded-2xl border border-orange-200 bg-orange-50/50 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-orange-600 text-white text-xs font-bold">Km 7 – 8</span>
+                <span class="text-xs font-bold text-orange-800">Z3 alta / Z4</span>
+              </div>
+              <h3 class="text-base font-bold text-gray-900 mb-1">Retorno e Fechamento</h3>
+              <div class="text-sm font-extrabold text-orange-700 mb-2">Até 160 bpm (Teto 162)</div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Após superar a travessia de lago e charcos, acelere progressivamente no trecho final de retorno até o pórtico na Av. da Correnteza, respeitando o teto de 162 bpm.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 3: CHECKLIST & LOGÍSTICA                              -->
+    <!-- ========================================================= -->
+    <section id="tab-checklist" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-gray-100">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900">Checklist Pré-Prova & Logística (Manacapuru/AM)</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Marque os itens conforme forem providenciados (salvo automaticamente)</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[#1b4332] text-xs font-bold">
+            <span id="checklist-progress-text">0 de 7 itens prontos</span>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="divide-y divide-gray-100 mt-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-gray-200 mt-10 py-5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <div>
+        <strong>14º Desafio Jungle Runners</strong> • Complexo Paraíso D'Angelo, Manacapuru/AM • 31/01/2027
+      </div>
+      <div>
+        Preparação Individual • Atleta: <strong>Evandro Souza</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script da Aplicação -->
+  <script>
+    // =========================================================================
+    // 1. DADOS PADRÃO DAS 25 SESSÕES (8 SEMANAS) E DO CHECKLIST
+    // =========================================================================
+    const STORAGE_KEY_WORKOUTS = 'jungle_runners_2027_workouts_v1';
+    const STORAGE_KEY_CHECKLIST = 'jungle_runners_2027_checklist_v1';
+
+    const WEEK_METADATA = {
+      1: { title: 'Semana 1 (08/12 a 13/12/2026)', focus: 'Retomada Leve e Adaptação' },
+      2: { title: 'Semana 2 (14/12 a 20/12/2026)', focus: 'Potência de Subida' },
+      3: { title: 'Semana 3 (21/12 a 27/12/2026)', focus: 'Distância-Alvo da Prova' },
+      4: { title: 'Semana 4 (28/12/2026 a 03/01/2027)', focus: 'Semana de Virada (Descarga Regenerativa)' },
+      5: { title: 'Semana 5 (04/01 a 10/01/2027)', focus: 'Resistência Específica de Trilha' },
+      6: { title: 'Semana 6 (11/01 a 17/01/2027)', focus: 'Pico de Volume (Lastro Aeróbico)' },
+      7: { title: 'Semana 7 (18/01 a 24/01/2027)', focus: 'Polimento Inicial' },
+      8: { title: 'Semana 8 (25/01 a 31/01/2027)', focus: 'Semana da Prova (Taper)' }
+    };
+
+    const DEFAULT_WORKOUTS = [
+      // Semana 1
+      {
+        id: 1,
+        week: 1,
+        originalDate: '2026-12-08',
+        date: '2026-12-08',
+        type: 'Base + Estabilidade',
+        plannedDist: 4.5,
+        zone: 'Z2 (129–139 bpm)',
+        structure: "Aquecimento: 5' Z1 + Principal: 4 km leves em Z2 (129-139 bpm) + 10 min de estabilidade unilateral de tornozelo e panturrilha.",
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 2,
+        week: 1,
+        originalDate: '2026-12-10',
+        date: '2026-12-10',
+        type: 'Rodagem Aeróbica',
+        plannedDist: 5.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '5 km contínuos em Z2 (129-139 bpm) mantendo cadência alta e passadas curtas.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 3,
+        week: 1,
+        originalDate: '2026-12-12',
+        date: '2026-12-12',
+        type: 'Longão Terreno Misto',
+        plannedDist: 6.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '6 km em Z2 (129-139 bpm) priorizando grama, terra batida ou parque (opção domingo).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 2
+      {
+        id: 4,
+        week: 2,
+        originalDate: '2026-12-15',
+        date: '2026-12-15',
+        type: 'Tiros em Subida Curta',
+        plannedDist: 4.5,
+        zone: 'Z4 (150–160 bpm)',
+        structure: 'Aquecimento: 1,5 km Z2 + Principal: 6x 200m subida forte em Z4 (150-160 bpm, rec. descida trotando Z1) + Desaquecimento: 1,5 km Z1.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 5,
+        week: 2,
+        originalDate: '2026-12-17',
+        date: '2026-12-17',
+        type: 'Rodagem + Agilidade',
+        plannedDist: 5.3,
+        zone: 'Z2/Z3 baixa (135–144 bpm)',
+        structure: '5 km em Z2/Z3 baixa (135-144 bpm) + 4 retas progressivas de 80m.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 6,
+        week: 2,
+        originalDate: '2026-12-19',
+        date: '2026-12-19',
+        type: 'Longão Terreno Irregular',
+        plannedDist: 7.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '7 km em terreno misto/irregular em Z2 (129-139 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 3
+      {
+        id: 7,
+        week: 3,
+        originalDate: '2026-12-22',
+        date: '2026-12-22',
+        type: 'Intervalado de Limiar',
+        plannedDist: 6.0,
+        zone: 'Z4 (150–158 bpm)',
+        structure: "Aquecimento: 1,5 km Z2 + Principal: 4x 800m em Z4 (150-158 bpm, rec. 2' Z1) + Desaquecimento: 1 km Z1.",
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 8,
+        week: 3,
+        originalDate: '2026-12-24',
+        date: '2026-12-24',
+        type: 'Rodagem Solta (Véspera de Natal)',
+        plannedDist: 5.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '5 km soltos em Z2 (129-139 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 9,
+        week: 3,
+        originalDate: '2026-12-26',
+        date: '2026-12-26',
+        type: 'Longão Progressivo 8 km',
+        plannedDist: 8.0,
+        zone: 'Z2 / Z3 (129–148 bpm)',
+        structure: '8 km contínuos: primeiros 6 km em Z2 (129-139 bpm) + últimos 2 km em Z3 (140-148 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 4
+      {
+        id: 10,
+        week: 4,
+        originalDate: '2026-12-29',
+        date: '2026-12-29',
+        type: 'Fartlek Leve',
+        plannedDist: 5.0,
+        zone: 'Z2 / Z3 (129–148 bpm)',
+        structure: '5 km alternando 2 min em Z3 (140-148 bpm) com 2 min em Z2 (129-139 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 11,
+        week: 4,
+        originalDate: '2026-12-31',
+        date: '2026-12-31',
+        type: 'Trote Regenerativo',
+        plannedDist: 4.0,
+        zone: 'Z1/Z2 baixa (118–135 bpm)',
+        structure: '4 km regenerativos em Z1/Z2 baixa (118-135 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 12,
+        week: 4,
+        originalDate: '2027-01-02',
+        date: '2027-01-02',
+        type: 'Longão Técnico',
+        plannedDist: 6.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '6 km em Z2 (129-139 bpm) com trechos de mudança de direção e piso irregular.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 5
+      {
+        id: 13,
+        week: 5,
+        originalDate: '2027-01-05',
+        date: '2027-01-05',
+        type: 'Subidas Médias',
+        plannedDist: 5.5,
+        zone: 'Z4 (150–160 bpm)',
+        structure: 'Aquecimento: 1,5 km Z2 + Principal: 8x 300m subida em Z4 (150-160 bpm, rec. descida Z1) + Desaquecimento: 1,5 km Z1.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 14,
+        week: 5,
+        originalDate: '2027-01-07',
+        date: '2027-01-07',
+        type: 'Rodagem Sustentada',
+        plannedDist: 6.0,
+        zone: 'Z2/Z3 baixa (135–144 bpm)',
+        structure: '6 km em Z2/Z3 baixa (135-144 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 15,
+        week: 5,
+        originalDate: '2027-01-09',
+        date: '2027-01-09',
+        type: 'Longão Específico em Trilha/Terra',
+        plannedDist: 9.0,
+        zone: 'Z2/Z3 baixa (135–144 bpm)',
+        structure: '9 km em trilha/terra batida em Z2/Z3 baixa (135-144 bpm), testando tênis e meias da prova.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 6
+      {
+        id: 16,
+        week: 6,
+        originalDate: '2027-01-12',
+        date: '2027-01-12',
+        type: 'Intervalado Longo',
+        plannedDist: 7.5,
+        zone: 'Z3 alta/Z4 (146–156 bpm)',
+        structure: 'Aquecimento: 1,5 km Z2 + Principal: 3x 1.500m em Z3 alta/Z4 (146-156 bpm, rec. 2\'30" Z1) + Desaquecimento: 1,5 km Z1.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 17,
+        week: 6,
+        originalDate: '2027-01-14',
+        date: '2027-01-14',
+        type: 'Rodagem de Manutenção',
+        plannedDist: 6.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '6 km contínuos em Z2 (129-139 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 18,
+        week: 6,
+        originalDate: '2027-01-16',
+        date: '2027-01-16',
+        type: 'Simulado Longo 10 km',
+        plannedDist: 10.0,
+        zone: 'Z2 / Z3 (129–150 bpm)',
+        structure: '10 km em terreno irregular/misto: 7 km em Z2 + 3 km em Z3 (140-150 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 7
+      {
+        id: 19,
+        week: 7,
+        originalDate: '2027-01-19',
+        date: '2027-01-19',
+        type: 'Subidas Moderadas',
+        plannedDist: 5.0,
+        zone: 'Z3 alta/Z4 (146–155 bpm)',
+        structure: "Aquecimento: 1,5 km Z2 + Principal: 5x 400m subida moderada em Z3 alta/Z4 (146-155 bpm, rec. 2' Z1) + Desaquecimento: 1,5 km Z1.",
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 20,
+        week: 7,
+        originalDate: '2027-01-21',
+        date: '2027-01-21',
+        type: 'Rodagem Leve',
+        plannedDist: 5.0,
+        zone: 'Z2 (129–139 bpm)',
+        structure: '5 km em Z2 (129-139 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 21,
+        week: 7,
+        originalDate: '2027-01-23',
+        date: '2027-01-23',
+        type: 'Simulado Ritmo de Prova',
+        plannedDist: 6.0,
+        zone: 'Z3 controlada (140–148 bpm)',
+        structure: '6 km em Z3 controlada (140-148 bpm) focando leitura de terreno e passadas rápidas.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      // Semana 8
+      {
+        id: 22,
+        week: 8,
+        originalDate: '2027-01-26',
+        date: '2027-01-26',
+        type: 'Ativação Leve',
+        plannedDist: 3.5,
+        zone: 'Z2 baixa (129–135 bpm)',
+        structure: "Aquecimento: 10' Z1 + Principal: 3 km soltos em Z2 baixa (129-135 bpm) + 3 retas de 50m.",
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 23,
+        week: 8,
+        originalDate: '2027-01-28',
+        date: '2027-01-28',
+        type: 'Trote de Descanso Ativo',
+        plannedDist: 2.5,
+        zone: 'Z1/Z2 baixa (118–135 bpm)',
+        structure: '2,5 km bem lentos em Z1/Z2 baixa (118-135 bpm) + mobilidade leve.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 24,
+        week: 8,
+        originalDate: '2027-01-29',
+        date: '2027-01-29',
+        type: 'Descanso Total + Retirada de Kits',
+        plannedDist: 0.0,
+        zone: 'Repouso',
+        structure: 'Sexta (29/01) e Sábado (30/01): Zero corrida, hidratação 4 L/dia + eletrólitos, retirada dos kits (Evandro e Ândrea) com documento com foto.',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      },
+      {
+        id: 25,
+        week: 8,
+        originalDate: '2027-01-31',
+        date: '2027-01-31',
+        type: 'PROVA: 14º Desafio Jungle Runners 8 km',
+        plannedDist: 8.0,
+        zone: 'Z2 -> Z4 (Teto 162 bpm)',
+        structure: 'Largada ~06h10/06h15 (Manacapuru/AM): Km 1-2 em Z2/Z3 baixa (135-144 bpm); Km 3-6 em Z3 média/alta (144-150 bpm); Km 7-8 em Z3 alta/Z4 até 160 bpm (teto 162 bpm).',
+        completed: false,
+        actualDist: '',
+        avgHr: '',
+        notes: ''
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      {
+        id: 'chk-1',
+        title: 'Tênis com boa aderência e drenagem',
+        desc: 'Escolher par adequado para lama, raízes e terra batida, preservando os tênis principais de asfalto (como o Fila Speedzone 2).',
+        checked: false
+      },
+      {
+        id: 'chk-2',
+        title: 'Meias que não retenham água',
+        desc: 'Meias sintéticas/poliamida de secagem rápida para prevenir bolhas e assaduras após a travessia de lago e charcos.',
+        checked: false
+      },
+      {
+        id: 'chk-3',
+        title: 'Cinta peitoral XOSS + Bettdow FB055 prontos',
+        desc: 'Cinta XOSS umedecida e pareada; Bettdow FB055 carregado 100% com alerta vibratório ativo no teto de 162 bpm.',
+        checked: false
+      },
+      {
+        id: 'chk-4',
+        title: 'Retirada dos Kits Tradicionais (Evandro e Ândrea)',
+        desc: 'Retirar nos dias 29 ou 30/01/2027 levando documento oficial com foto e conferindo os números de peito com chip.',
+        checked: false
+      },
+      {
+        id: 'chk-5',
+        title: 'Hidratação de 4 L/dia + eletrólitos na véspera',
+        desc: 'Manter ingestão fracionada de água e sais minerais na sexta (29/01) e no sábado (30/01) para evitar câimbras no calor.',
+        checked: false
+      },
+      {
+        id: 'chk-6',
+        title: 'Saída antecipada de Manaus para Manacapuru',
+        desc: 'Trajeto de ~85–100 km via Ponte Rio Negro / AM-070: sair cedo para chegar ao Complexo Paraíso D\'Angelo pelo menos 30 min antes da largada (06h10/06h15).',
+        checked: false
+      },
+      {
+        id: 'chk-7',
+        title: 'Muda de roupa seca, chinelo e toalha no carro',
+        desc: 'Essencial para trocar logo após cruzar a linha de chegada, devido à lama, suor e travessia de água do percurso.',
+        checked: false
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DA APLICAÇÃO E PERSISTÊNCIA EM LOCALSTORAGE
+    // =========================================================================
+    let workouts = loadWorkouts();
+    let checklist = loadChecklist();
+    let expandedCards = new Set(); // Guarda IDs dos cards com detalhes abertos
+
+    function loadWorkouts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_WORKOUTS);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length === DEFAULT_WORKOUTS.length
+          ? parsed
+          : JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      } catch (e) {
+        console.error('Erro ao ler treinos do localStorage:', e);
+        return JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+      }
+    }
+
+    function saveWorkouts(showNotification = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY_WORKOUTS, JSON.stringify(workouts));
+        if (showNotification) showToast('Progresso salvo automaticamente!');
+      } catch (e) {
+        console.error('Erro ao salvar treinos:', e);
+      }
+    }
+
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+      }
+    }
+
+    function saveChecklist() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checklist));
+        showToast('Checklist atualizado!');
+      } catch (e) {
+        console.error('Erro ao salvar checklist:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITÁRIOS DE DATA, FORMATAÇÃO E NOTIFICAÇÕES
+    // =========================================================================
+    function formatNumberBR(num) {
+      return Number(num).toLocaleString('pt-BR', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      });
+    }
+
+    function parseLocalDate(isoDateStr) {
+      if (!isoDateStr || !isoDateStr.includes('-')) return new Date();
+      const [y, m, d] = isoDateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getDayOfWeekName(isoDateStr) {
+      const days = [
+        'Domingo',
+        'Segunda-feira',
+        'Terça-feira',
+        'Quarta-feira',
+        'Quinta-feira',
+        'Sexta-feira',
+        'Sábado'
+      ];
+      const dateObj = parseLocalDate(isoDateStr);
+      return days[dateObj.getDay()];
+    }
+
+    function formatDateBR(isoDateStr) {
+      if (!isoDateStr || !isoDateStr.includes('-')) return isoDateStr;
+      const [y, m, d] = isoDateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function updateCountdown() {
+      const raceDate = new Date(2027, 0, 31, 6, 10, 0); // 31 Jan 2027 06:10
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const raceMidnight = new Date(2027, 0, 31);
+      const diffMs = raceMidnight - todayMidnight;
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      const el = document.getElementById('countdown-display');
+      if (!el) return;
+
+      if (diffDays > 1) {
+        el.textContent = `Faltam ${diffDays} dias`;
+      } else if (diffDays === 1) {
+        el.textContent = 'É amanhã!';
+      } else if (diffDays === 0) {
+        el.textContent = 'Dia da Prova! 🏁';
+      } else {
+        el.textContent = 'Desafio Concluído 🏆';
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      // Forçar reflow para animar
+      void toast.offsetWidth;
+      toast.classList.remove('translate-y-2', 'opacity-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2400);
+    }
+
+    function openConfirmModal(title, body, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+
+      const cancelBtn = document.getElementById('modal-cancel');
+      const confirmBtn = document.getElementById('modal-confirm');
+
+      const close = () => modal.classList.add('hidden');
+
+      cancelBtn.onclick = close;
+      confirmBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+
+      modal.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 4. ATUALIZAÇÃO DE KPIS EM TEMPO REAL
+    // =========================================================================
+    function updateKPIs() {
+      const totalPlanned = workouts.reduce((sum, w) => sum + Number(w.plannedDist || 0), 0);
+      const completedList = workouts.filter((w) => w.completed);
+      const completedCount = completedList.length;
+      const totalSessions = workouts.length;
+
+      const completedKm = completedList.reduce((sum, w) => {
+        const val = w.actualDist !== '' && !isNaN(Number(w.actualDist))
+          ? Number(w.actualDist)
+          : Number(w.plannedDist || 0);
+        return sum + val;
+      }, 0);
+
+      const adherence = totalSessions > 0 ? Math.round((completedCount / totalSessions) * 100) : 0;
+
+      document.getElementById('kpi-planned').textContent = `${formatNumberBR(totalPlanned)} km`;
+      document.getElementById('kpi-completed-km').textContent = `${formatNumberBR(completedKm)} km`;
+      document.getElementById('kpi-adherence').textContent = `${adherence}%`;
+      document.getElementById('kpi-adherence-bar').style.width = `${adherence}%`;
+      document.getElementById('kpi-sessions').textContent = `${completedCount} de ${totalSessions}`;
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DO CRONOGRAMA DE TREINOS
+    // =========================================================================
+    function getZoneBadgeClasses(zoneStr) {
+      if (zoneStr.includes('Z4') || zoneStr.includes('Teto')) {
+        return 'bg-amber-50 text-amber-800 border-amber-300';
+      }
+      if (zoneStr.includes('Z3')) {
+        return 'bg-emerald-50 text-[#1b4332] border-emerald-300';
+      }
+      if (zoneStr.includes('Repouso')) {
+        return 'bg-sky-50 text-sky-800 border-sky-200';
+      }
+      return 'bg-gray-100 text-gray-700 border-gray-200';
+    }
+
+    function renderWorkouts() {
+      const container = document.getElementById('weeks-container');
+      const weekFilter = document.getElementById('filter-week').value;
+      const statusFilter = document.getElementById('filter-status').value;
+
+      container.innerHTML = '';
+
+      const weeksToRender = weekFilter === 'all'
+        ? [1, 2, 3, 4, 5, 6, 7, 8]
+        : [Number(weekFilter)];
+
+      let totalRenderedCards = 0;
+
+      weeksToRender.forEach((weekNum) => {
+        // Filtra treinos da semana e ordena cronologicamente pela data atual
+        let weekWorkouts = workouts
+          .filter((w) => w.week === weekNum)
+          .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+
+        if (statusFilter === 'completed') {
+          weekWorkouts = weekWorkouts.filter((w) => w.completed);
+        } else if (statusFilter === 'pending') {
+          weekWorkouts = weekWorkouts.filter((w) => !w.completed);
+        }
+
+        if (weekWorkouts.length === 0) return;
+
+        totalRenderedCards += weekWorkouts.length;
+
+        const meta = WEEK_METADATA[weekNum];
+        const allWeekItems = workouts.filter((w) => w.week === weekNum);
+        const weekCompletedCount = allWeekItems.filter((w) => w.completed).length;
+        const weekPlannedKm = allWeekItems.reduce((s, w) => s + Number(w.plannedDist || 0), 0);
+
+        const weekSection = document.createElement('div');
+        weekSection.className = 'space-y-3';
+
+        weekSection.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#1b4332] flex items-center gap-2">
+                <span>${meta.title}</span>
+              </h2>
+              <p class="text-xs font-medium text-gray-500">Foco: <strong class="text-gray-700">${meta.focus}</strong></p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-700">
+                Volume: ${formatNumberBR(weekPlannedKm)} km
+              </span>
+              <span class="px-2.5 py-1 rounded-lg ${weekCompletedCount === allWeekItems.length ? 'bg-emerald-100 text-[#1b4332] border-emerald-300' : 'bg-white text-gray-700 border-gray-200'} border text-xs font-bold">
+                ${weekCompletedCount}/${allWeekItems.length} concluídos
+              </span>
+            </div>
+          </div>
+          <div class="space-y-3" id="week-cards-${weekNum}"></div>
+        `;
+
+        container.appendChild(weekSection);
+        const cardsHolder = weekSection.querySelector(`#week-cards-${weekNum}`);
+
+        weekWorkouts.forEach((workout) => {
+          const isRescheduled = workout.date !== workout.originalDate;
+          const dayName = getDayOfWeekName(workout.date);
+          const isRaceDay = workout.id === 25;
+          const isExpanded = expandedCards.has(workout.id) || workout.completed || workout.notes.trim() !== '' || workout.avgHr !== '';
+
+          const card = document.createElement('article');
+          card.className = `rounded-2xl transition-all duration-200 shadow-sm border-2 ${
+            workout.completed
+              ? 'bg-emerald-50/40 border-[#40916c]'
+              : isRaceDay
+                ? 'bg-amber-50/30 border-amber-400'
+                : 'bg-white border-gray-200/90 hover:border-gray-300'
+          }`;
+
+          const displayActualDist = workout.actualDist !== '' ? workout.actualDist : workout.plannedDist;
+
+          card.innerHTML = `
+            <div class="p-4 sm:p-5">
+              <!-- Linha Superior: Checkbox + Data Remarcável + Badges -->
+              <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="pt-0.5">
+                    <input
+                      type="checkbox"
+                      id="chk-workout-${workout.id}"
+                      data-id="${workout.id}"
+                      class="workout-checkbox custom-check"
+                      ${workout.completed ? 'checked' : ''}
+                      aria-label="Marcar treino ${workout.type} como concluído"
+                    />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
+                        isRaceDay ? 'bg-amber-500 text-white' : 'bg-[#1b4332] text-white'
+                      }">
+                        #${workout.id} • ${dayName}
+                      </span>
+
+                      ${
+                        workout.completed
+                          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#1b4332] border border-emerald-300">
+                              ✓ Concluído
+                             </span>`
+                          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">
+                              Pendente
+                             </span>`
+                      }
+
+                      ${
+                        isRescheduled
+                          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300" title="Data original: ${formatDateBR(workout.originalDate)}">
+                              📅 Remarcado (orig. ${formatDateBR(workout.originalDate).slice(0, 5)})
+                             </span>`
+                          : ''
+                      }
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-extrabold ${workout.completed ? 'text-[#1b4332]' : 'text-gray-900'}">
+                      ${workout.type}
+                    </h3>
+                  </div>
+                </div>
+
+                <!-- Seletor de Data (Remarcar) + Métricas Planejadas -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 pl-10 md:pl-0">
+                  <div class="flex items-center gap-1.5 bg-gray-50 border border-gray-300 rounded-xl px-2.5 py-1.5 focus-within:border-[#2d6a4f] focus-within:ring-2 focus-within:ring-[#2d6a4f]/20">
+                    <label for="date-input-${workout.id}" class="text-[11px] font-bold uppercase text-gray-500 cursor-pointer">
+                      Data:
+                    </label>
+                    <input
+                      type="date"
+                      id="date-input-${workout.id}"
+                      data-id="${workout.id}"
+                      value="${workout.date}"
+                      class="workout-date-input bg-transparent text-xs sm:text-sm font-bold text-gray-800 outline-none cursor-pointer"
+                    />
+                  </div>
+
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[#1b4332] text-xs sm:text-sm font-extrabold">
+                    ${formatNumberBR(workout.plannedDist)} km
+                  </span>
+
+                  <span class="px-3 py-1.5 rounded-xl border text-xs font-bold ${getZoneBadgeClasses(workout.zone)}">
+                    ❤️ ${workout.zone}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Estrutura Detalhada do Treino -->
+              <div class="mt-3.5 pl-0 sm:pl-10">
+                <div class="bg-gray-50/90 rounded-xl p-3.5 border border-gray-200/70 text-xs sm:text-sm text-gray-700 leading-relaxed">
+                  <span class="font-bold text-gray-900">Estrutura:</span> ${workout.structure}
+                </div>
+
+                <!-- Botão para expandir/recolher registro de execução -->
+                <div class="mt-3 flex items-center justify-between">
+                  <button
+                    type="button"
+                    data-id="${workout.id}"
+                    class="toggle-details-btn text-xs font-bold text-[#2d6a4f] hover:text-[#1b4332] inline-flex items-center gap-1 py-1"
+                  >
+                    <span>${isExpanded ? '▾ Ocultar registro pós-treino' : '▸ Registrar km realizado, FC média e sensações'}</span>
+                  </button>
+
+                  ${
+                    isRescheduled
+                      ? `<button type="button" data-id="${workout.id}" class="restore-date-btn text-xs font-semibold text-amber-700 hover:underline">
+                          Voltar para data original (${formatDateBR(workout.originalDate).slice(0, 5)})
+                         </button>`
+                      : ''
+                  }
+                </div>
+
+                <!-- Campos de Registro Pós-Treino -->
+                <div class="${isExpanded ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-12 gap-3 mt-2.5 pt-3 border-t border-gray-100">
+                  <div class="sm:col-span-3">
+                    <label for="actual-dist-${workout.id}" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                      Dist. Realizada (km)
+                    </label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      id="actual-dist-${workout.id}"
+                      data-id="${workout.id}"
+                      value="${workout.actualDist}"
+                      placeholder="${workout.plannedDist}"
+                      class="workout-actual-dist w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-3">
+                    <label for="avg-hr-${workout.id}" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                      FC Média (bpm)
+                    </label>
+                    <input
+                      type="number"
+                      min="50"
+                      max="220"
+                      id="avg-hr-${workout.id}"
+                      data-id="${workout.id}"
+                      value="${workout.avgHr}"
+                      placeholder="Ex: 136"
+                      class="workout-avg-hr w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+                    />
+                  </div>
+
+                  <div class="sm:col-span-6">
+                    <label for="notes-${workout.id}" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                      Notas / Sensações do Treino
+                    </label>
+                    <input
+                      type="text"
+                      id="notes-${workout.id}"
+                      data-id="${workout.id}"
+                      value="${workout.notes.replace(/"/g, '&quot;')}"
+                      placeholder="Ex: Tornozelo firme, calor úmido, cinta XOSS ok..."
+                      class="workout-notes w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/20 outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          cardsHolder.appendChild(card);
+        });
+      });
+
+      if (totalRenderedCards === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-gray-200">
+            <p class="text-gray-600 font-semibold">Nenhum treino encontrado para os filtros selecionados.</p>
+            <button type="button" id="clear-filters-btn" class="mt-3 px-4 py-2 rounded-xl bg-[#2d6a4f] text-white text-xs font-bold hover:bg-[#1b4332] transition">
+              Limpar Filtros
+            </button>
+          </div>
+        `;
+        const clearBtn = document.getElementById('clear-filters-btn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            document.getElementById('filter-week').value = 'all';
+            document.getElementById('filter-status').value = 'all';
+            renderWorkouts();
+          });
+        }
+      }
+
+      bindWorkoutEvents();
+    }
+
+    function bindWorkoutEvents() {
+      // 1. Checkbox de conclusão
+      document.querySelectorAll('.workout-checkbox').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          const workout = workouts.find((w) => w.id === id);
+          if (!workout) return;
+
+          workout.completed = e.target.checked;
+          if (workout.completed && workout.actualDist === '') {
+            workout.actualDist = workout.plannedDist;
+          }
+          if (workout.completed) {
+            expandedCards.add(id);
+          }
+
+          saveWorkouts(true);
+          updateKPIs();
+          renderWorkouts();
+        });
+      });
+
+      // 2. Alteração de Data (Remarcar treino)
+      document.querySelectorAll('.workout-date-input').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          const newDate = e.target.value;
+          if (!newDate) return;
+
+          const workout = workouts.find((w) => w.id === id);
+          if (!workout) return;
+
+          workout.date = newDate;
+          saveWorkouts(false);
+          showToast(`Treino remarcado para ${getDayOfWeekName(newDate)} (${formatDateBR(newDate)})!`);
+          renderWorkouts();
+        });
+      });
+
+      // 3. Restaurar data original
+      document.querySelectorAll('.restore-date-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const id = Number(e.target.dataset.id);
+          const workout = workouts.find((w) => w.id === id);
+          if (!workout) return;
+
+          workout.date = workout.originalDate;
+          saveWorkouts(false);
+          showToast(`Data original restaurada (${formatDateBR(workout.originalDate)})!`);
+          renderWorkouts();
+        });
+      });
+
+      // 4. Expandir / Ocultar detalhes
+      document.querySelectorAll('.toggle-details-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.dataset.id);
+          if (expandedCards.has(id)) {
+            expandedCards.delete(id);
+          } else {
+            expandedCards.add(id);
+          }
+          renderWorkouts();
+        });
+      });
+
+      // 5. Distância Realizada
+      document.querySelectorAll('.workout-actual-dist').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          const workout = workouts.find((w) => w.id === id);
+          if (!workout) return;
+
+          workout.actualDist = e.target.value === '' ? '' : Number(e.target.value);
+          saveWorkouts(true);
+          updateKPIs();
+        });
+      });
+
+      // 6. FC Média
+      document.querySelectorAll('.workout-avg-hr').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          const workout = workouts.find((w) => w.id === id);
+          if (!workout) return;
+
+          workout.avgHr = e.target.value === '' ? '' : Number(e.target.value);
+          saveWorkouts(true);
+        });
+      });
+
+      // 7. Notas / Sensações
+      document.querySelectorAll('.workout-notes').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          const workout = workouts.find((w) => w.id === id);
+          if (!workout) return;
+
+          workout.notes = e.target.value;
+          saveWorkouts(true);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. RENDERIZAÇÃO DO CHECKLIST LOGÍSTICO
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const progressEl = document.getElementById('checklist-progress-text');
+      if (!container) return;
+
+      const checkedCount = checklist.filter((item) => item.checked).length;
+      if (progressEl) {
+        progressEl.textContent = `${checkedCount} de ${checklist.length} itens prontos`;
+      }
+
+      container.innerHTML = checklist
+        .map(
+          (item) => `
+          <label for="${item.id}" class="py-4 flex items-start gap-3.5 cursor-pointer hover:bg-gray-50/80 px-2 rounded-xl transition">
+            <input
+              type="checkbox"
+              id="${item.id}"
+              data-chk-id="${item.id}"
+              class="logistic-checkbox custom-check mt-0.5"
+              ${item.checked ? 'checked' : ''}
+            />
+            <div class="flex-1">
+              <div class="text-sm sm:text-base font-bold ${item.checked ? 'line-through text-gray-400' : 'text-gray-900'}">
+                ${item.title}
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+          </label>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.logistic-checkbox').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const id = e.target.dataset.chkId;
+          const found = checklist.find((c) => c.id === id);
+          if (!found) return;
+          found.checked = e.target.checked;
+          saveChecklist();
+          renderChecklist();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. NAVEGAÇÃO POR ABAS, BACKUP JSON E RESET
+    // =========================================================================
+    function setupTabs() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const sections = {
+        schedule: document.getElementById('tab-schedule'),
+        strategy: document.getElementById('tab-strategy'),
+        checklist: document.getElementById('tab-checklist')
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+
+          tabButtons.forEach((b) => {
+            b.classList.remove('bg-[#1b4332]', 'text-white', 'font-bold', 'shadow-sm');
+            b.classList.add('text-gray-600', 'font-semibold', 'hover:bg-gray-100');
+          });
+
+          btn.classList.add('bg-[#1b4332]', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.remove('text-gray-600', 'font-semibold', 'hover:bg-gray-100');
+
+          Object.keys(sections).forEach((key) => {
+            if (key === target) {
+              sections[key].classList.remove('hidden');
+            } else {
+              sections[key].classList.add('hidden');
+            }
+          });
+        });
+      });
+    }
+
+    function setupBackupAndReset() {
+      // Exportar JSON
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const payload = {
+          app: 'Desafio Jungle Runners 2027 - Trail Run 8 km',
+          athlete: 'Evandro Souza',
+          exportedAt: new Date().toISOString(),
+          workouts,
+          checklist
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jungle-runners-2027-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exportado com sucesso!');
+      });
+
+      // Importar JSON
+      document.getElementById('input-import').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const data = JSON.parse(event.target.result);
+            if (!data || !Array.isArray(data.workouts)) {
+              showToast('Arquivo JSON inválido.');
+              return;
+            }
+            workouts = data.workouts;
+            if (Array.isArray(data.checklist)) {
+              checklist = data.checklist;
+              saveChecklist();
+            }
+            saveWorkouts(false);
+            updateKPIs();
+            renderWorkouts();
+            renderChecklist();
+            showToast('Backup restaurado com sucesso!');
+          } catch (err) {
+            console.error(err);
+            showToast('Erro ao ler o arquivo JSON.');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Resetar Plano Original
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        openConfirmModal(
+          'Resetar Plano Original',
+          'Isso irá desmarcar todos os treinos concluídos, apagar anotações/FC média e restaurar todas as datas originais do plano de 8 semanas. Deseja continuar?',
+          () => {
+            workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUTS));
+            checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+            expandedCards.clear();
+            saveWorkouts(false);
+            saveChecklist();
+            updateKPIs();
+            renderWorkouts();
+            renderChecklist();
+            showToast('Plano original restaurado!');
+          }
+        );
+      });
+    }
+
+    // =========================================================================
+    // 8. INICIALIZAÇÃO DA PÁGINA
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setupTabs();
+      setupBackupAndReset();
+
+      document.getElementById('filter-week').addEventListener('change', renderWorkouts);
+      document.getElementById('filter-status').addEventListener('change', renderWorkouts);
+
+      updateKPIs();
+      renderWorkouts();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
