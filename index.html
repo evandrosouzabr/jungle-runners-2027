@@ -338,58 +338,198 @@
     <!-- ABA 2: ZONAS CARDÍACAS & ESTRATÉGIA                       -->
     <!-- ========================================================= -->
     <section id="tab-strategy" class="hidden space-y-6">
-      <!-- Tabela de Zonas Cardíacas -->
-      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-gray-900">Zonas Cardíacas Calibradas</h2>
-            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Referência para Bettdow FB055 + Cinta Peitoral XOSS</p>
+      <!-- Destaque de Sinergia dos Atletas -->
+      <div class="bg-gradient-to-r from-[#1b4332] to-[#2d6a4f] text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold uppercase tracking-wider">
+            <span>🤝 Sinergia de Treino em Dupla</span>
           </div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold">
-            <span>⚠️ Teto Máximo de Segurança: 162 bpm (Alerta Vibratório Ativo)</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">Zona 2 Coincidente: 129 – 139 bpm</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed max-w-3xl">
+            Mesmo com idades e FC máximas distintas (Fórmula de Tanaka), a faixa aeróbica de base (<strong class="text-white">129–139 bpm</strong>) é idêntica para ambos. Vocês podem correr lado a lado nos treinos contínuos e longões guiados pelo <strong class="text-white">Amazfit Bip 5</strong> (Ândrea) e pelo <strong class="text-white">Bettdow FB055 + Cinta XOSS</strong> (Evandro).
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-xs shrink-0 space-y-1">
+          <div class="font-bold text-amber-300">⚠️ Teto de Segurança (Evandro): 162 bpm</div>
+          <div class="text-emerald-100">Alerta vibratório ativo no relógio</div>
+        </div>
+      </div>
+
+      <!-- Comparativo Lado a Lado das Zonas Cardíacas -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Card Evandro Souza -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 bg-gray-50 border-b border-gray-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#2d6a4f]">Atleta Masculino</span>
+              <h3 class="text-lg font-extrabold text-gray-900">Evandro Souza</h3>
+              <p class="text-xs text-gray-500 mt-0.5">50 anos • 1,94 m • 92,7 kg • Bettdow FB055 + Cinta XOSS</p>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-[#1b4332] text-white text-center shrink-0">
+              <div class="text-[10px] uppercase font-semibold text-emerald-200">FCmáx Est.</div>
+              <div class="text-base font-extrabold">173 bpm</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-gray-50/70 text-[11px] font-bold uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <th class="py-3 px-4">Zona</th>
+                  <th class="py-3 px-4">% FCmáx</th>
+                  <th class="py-3 px-4">Faixa (bpm)</th>
+                  <th class="py-3 px-4">Aplicação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-sky-700">Z1 Recuperação</td>
+                  <td class="py-3 px-4 text-gray-500">50–68%</td>
+                  <td class="py-3 px-4 font-extrabold text-gray-900">115 – 128</td>
+                  <td class="py-3 px-4 text-gray-600">Aquecimento e trote leve</td>
+                </tr>
+                <tr class="bg-emerald-50/50 hover:bg-emerald-50">
+                  <td class="py-3 px-4 font-bold text-[#2d6a4f]">Z2 Base Aeróbica</td>
+                  <td class="py-3 px-4 text-gray-600">68–77%</td>
+                  <td class="py-3 px-4 font-extrabold text-[#1b4332]">129 – 139</td>
+                  <td class="py-3 px-4 text-gray-700">Rodagens e Km 1–2 da prova</td>
+                </tr>
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-amber-600">Z3 Tempo / Ritmo</td>
+                  <td class="py-3 px-4 text-gray-500">77–87%</td>
+                  <td class="py-3 px-4 font-extrabold text-gray-900">140 – 150</td>
+                  <td class="py-3 px-4 text-gray-600">Sustentação Km 3–6</td>
+                </tr>
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-orange-600">Z4 Limiar Anaeróbico</td>
+                  <td class="py-3 px-4 text-gray-500">87–93%</td>
+                  <td class="py-3 px-4 font-extrabold text-gray-900">151 – 161</td>
+                  <td class="py-3 px-4 text-gray-600">Subidas e fecho Km 7–8</td>
+                </tr>
+                <tr class="bg-red-50/60">
+                  <td class="py-3 px-4 font-bold text-red-700">Z5 Teto Segurança</td>
+                  <td class="py-3 px-4 text-red-600">93–100%</td>
+                  <td class="py-3 px-4 font-extrabold text-red-700">162 – 173</td>
+                  <td class="py-3 px-4 text-red-700">Reduzir se vibrar em 162</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
+        <!-- Card Ândrea Joicy -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 bg-gray-50 border-b border-gray-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#2d6a4f]">Atleta Feminina</span>
+              <h3 class="text-lg font-extrabold text-gray-900">Ândrea Joicy</h3>
+              <p class="text-xs text-gray-500 mt-0.5">40 anos (05/12/1986) • 1,53 m • 69 kg • Amazfit Bip 5</p>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-[#2d6a4f] text-white text-center shrink-0">
+              <div class="text-[10px] uppercase font-semibold text-emerald-100">FCmáx Est.</div>
+              <div class="text-base font-extrabold">180 bpm</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-gray-50/70 text-[11px] font-bold uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <th class="py-3 px-4">Zona</th>
+                  <th class="py-3 px-4">% FCmáx</th>
+                  <th class="py-3 px-4">Faixa (bpm)</th>
+                  <th class="py-3 px-4">Pace Est. (Asfalto)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-sky-700">Z1 Recuperação</td>
+                  <td class="py-3 px-4 text-gray-500">50–68%</td>
+                  <td class="py-3 px-4 font-extrabold text-gray-900">115 – 128</td>
+                  <td class="py-3 px-4 text-gray-600">&gt; 07:45 /km</td>
+                </tr>
+                <tr class="bg-emerald-50/50 hover:bg-emerald-50">
+                  <td class="py-3 px-4 font-bold text-[#2d6a4f]">Z2 Base Aeróbica</td>
+                  <td class="py-3 px-4 text-gray-600">68–77%</td>
+                  <td class="py-3 px-4 font-extrabold text-[#1b4332]">129 – 139</td>
+                  <td class="py-3 px-4 font-semibold text-[#1b4332]">07:10 – 07:45 /km</td>
+                </tr>
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-amber-600">Z3 Tempo / Ritmo</td>
+                  <td class="py-3 px-4 text-gray-500">77–87%</td>
+                  <td class="py-3 px-4 font-extrabold text-gray-900">140 – 156</td>
+                  <td class="py-3 px-4 text-gray-600">06:35 – 07:10 /km</td>
+                </tr>
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-orange-600">Z4 Limiar Anaeróbico</td>
+                  <td class="py-3 px-4 text-gray-500">87–93%</td>
+                  <td class="py-3 px-4 font-extrabold text-gray-900">157 – 167</td>
+                  <td class="py-3 px-4 text-gray-600">06:05 – 06:30 /km</td>
+                </tr>
+                <tr class="hover:bg-gray-50/70">
+                  <td class="py-3 px-4 font-bold text-red-700">Z5 Esforço Máximo</td>
+                  <td class="py-3 px-4 text-gray-500">93–100%</td>
+                  <td class="py-3 px-4 font-extrabold text-red-700">168 – 180</td>
+                  <td class="py-3 px-4 text-gray-600">&lt; 06:00 /km</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benchmark Oficial: Santo Remédio Run Challenge 2026 -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Referência de Performance • Dobradinha 5k + 10k</span>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">Benchmark Oficial — Desafio Santo Remédio Run Challenge 2026</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">29 de Novembro de 2026 • Manaus/AM (Asfalto — Base de Lastro para os 8 km de Trilha)</p>
+          </div>
+          <span class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[#1b4332] text-xs font-bold self-start sm:self-auto">
+            15 km acumulados na mesma manhã
+          </span>
+        </div>
+
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-gray-50 text-xs font-bold uppercase tracking-wider text-gray-500 border-b border-gray-200">
-                <th class="py-3.5 px-4 sm:px-6">Zona</th>
-                <th class="py-3.5 px-4 sm:px-6">Faixa (bpm)</th>
-                <th class="py-3.5 px-4 sm:px-6">Subdivisões</th>
-                <th class="py-3.5 px-4 sm:px-6">Aplicação no Treino e na Prova</th>
+              <tr class="bg-gray-50 text-[11px] font-bold uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                <th class="py-3.5 px-4 sm:px-6">Atleta</th>
+                <th class="py-3.5 px-4 sm:px-6">Modalidade</th>
+                <th class="py-3.5 px-4 sm:px-6">Tempo Oficial</th>
+                <th class="py-3.5 px-4 sm:px-6">Pace Médio</th>
+                <th class="py-3.5 px-4 sm:px-6">Colocação Geral</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 text-sm">
+            <tbody class="divide-y divide-gray-100">
               <tr class="hover:bg-gray-50/70">
-                <td class="py-3.5 px-4 sm:px-6 font-bold text-sky-700">Z1 — Recuperação</td>
-                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">118 – 129 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">—</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Aquecimento inicial, desaquecimento e trotes regenerativos.</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-gray-900">Ândrea Joicy</td>
+                <td class="py-3.5 px-4 sm:px-6 font-semibold text-[#2d6a4f]">5 km Feminino</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">00:32:08</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-[#1b4332]">06:25 /km</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">144ª Geral Fem (de 1.446 concluintes)</td>
               </tr>
               <tr class="hover:bg-gray-50/70">
-                <td class="py-3.5 px-4 sm:px-6 font-bold text-[#2d6a4f]">Z2 — Base Aeróbica</td>
-                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">129 – 139 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Z2 baixa: 129 – 135 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Rodagens contínuas, longões e controle inicial nos primeiros 2 km da prova.</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-gray-900">Ândrea Joicy</td>
+                <td class="py-3.5 px-4 sm:px-6 font-semibold text-[#2d6a4f]">10 km Feminino</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">01:17:08</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-[#1b4332]">07:42 /km</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">200ª Geral Fem (de 338 concluintes)</td>
               </tr>
               <tr class="hover:bg-gray-50/70">
-                <td class="py-3.5 px-4 sm:px-6 font-bold text-amber-600">Z3 — Ritmo / Tempo</td>
-                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">139 – 150 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Z3 baixa: 139 – 144 bpm<br>Z3 alta: 145 – 150 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Sustentação firme no meio da prova (Km 3 ao 6) e treinos progressivos.</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-gray-900">Evandro Souza</td>
+                <td class="py-3.5 px-4 sm:px-6 font-semibold text-sky-700">5 km Masculino</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">00:38:15</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-sky-800">07:39 /km</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">512º Geral Masc (de 848 concluintes)</td>
               </tr>
               <tr class="hover:bg-gray-50/70">
-                <td class="py-3.5 px-4 sm:px-6 font-bold text-orange-600">Z4 — Limiar / Subidas</td>
-                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">150 – 162 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Fechamento até 160 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-gray-600">Tiros em subida, intervalados e aceleração final nos Km 7 e 8.</td>
-              </tr>
-              <tr class="bg-red-50/60">
-                <td class="py-3.5 px-4 sm:px-6 font-bold text-red-700">Z5 — Teto de Segurança</td>
-                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-red-700">&gt; 162 bpm</td>
-                <td class="py-3.5 px-4 sm:px-6 text-red-600 font-semibold">Evitar ultrapassar</td>
-                <td class="py-3.5 px-4 sm:px-6 text-red-700">Reduzir imediatamente a passada caso o relógio vibre no limite de 162 bpm.</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-gray-900">Evandro Souza</td>
+                <td class="py-3.5 px-4 sm:px-6 font-semibold text-sky-700">10 km Masculino</td>
+                <td class="py-3.5 px-4 sm:px-6 font-extrabold text-gray-900">01:28:54</td>
+                <td class="py-3.5 px-4 sm:px-6 font-bold text-sky-800">08:53 /km</td>
+                <td class="py-3.5 px-4 sm:px-6 text-gray-600">420º Geral Masc (de 439 concluintes)</td>
               </tr>
             </tbody>
           </table>
@@ -400,7 +540,7 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm space-y-5">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-[#2d6a4f]">Plano Tático de Prova • 31/01/2027</span>
-          <h2 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">Estratégia por Quilômetro — Complexo Paraíso D'Angelo (8 km)</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">Estratégia por Quilômetro — Complexo Paraíso D'Ângelo (8 km)</h2>
           <p class="text-xs sm:text-sm text-gray-600 mt-1">
             Percurso em terreno de várzea com <strong>133 m de ganho de elevação</strong>, trilhas fechadas, raízes, charcos, atoleiros e travessia de lago (variação possível de ±500 m conforme chuvas).
           </p>
@@ -430,9 +570,9 @@
                 <span class="text-xs font-bold text-amber-800">Z3 média / alta</span>
               </div>
               <h3 class="text-base font-bold text-gray-900 mb-1">Trilhas, Raízes e Charcos</h3>
-              <div class="text-sm font-extrabold text-amber-700 mb-2">144 – 150 bpm</div>
+              <div class="text-sm font-extrabold text-amber-700 mb-2">144 – 150 bpm (Evandro) • 144 – 156 bpm (Ândrea)</div>
               <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Trecho de manutenção. Use passadas curtas e rápidas, mantenha o centro de gravidade baixo e os braços levemente abertos para estabilidade nas raízes e lama.
+                Trecho de manutenção. Use passadas curtas e rápidas, mantenha o centro de gravidade baixo, hidrate-se nos postos por conta do calor amazônico e estabilize o tronco nas raízes.
               </p>
             </div>
           </div>
@@ -445,9 +585,9 @@
                 <span class="text-xs font-bold text-orange-800">Z3 alta / Z4</span>
               </div>
               <h3 class="text-base font-bold text-gray-900 mb-1">Retorno e Fechamento</h3>
-              <div class="text-sm font-extrabold text-orange-700 mb-2">Até 160 bpm (Teto 162)</div>
+              <div class="text-sm font-extrabold text-orange-700 mb-2">Até 160 bpm (Evandro) • Até 167 bpm (Ândrea)</div>
               <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Após superar a travessia de lago e charcos, acelere progressivamente no trecho final de retorno até o pórtico na Av. da Correnteza, respeitando o teto de 162 bpm.
+                Após superar a travessia de lago e charcos, acelere progressivamente no trecho final de retorno até o pórtico na Av. da Correnteza, respeitando o teto de 162 bpm no seu relógio.
               </p>
             </div>
           </div>
